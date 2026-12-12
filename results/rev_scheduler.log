@@ -1,0 +1,68 @@
+作业总数 21，待跑 21，预估串行耗时 2.89 h，1 并行约 2.89 h
+  - ctrl_lowpass         预估 31.0 min
+  - ctrl_shuffle         预估 31.0 min
+  - rob_lstm             预估 20.7 min
+  - rob_pg               预估 20.7 min
+  - struct_lstm          预估 4.1 min
+  - struct_pg_000        预估 4.1 min
+  - struct_pg_010        预估 4.1 min
+  - struct_pg_020        预估 4.1 min
+  - struct_pg_030        预估 4.1 min
+  - ref_lstm             预估 4.1 min
+  - ref_pg_005           预估 4.1 min
+  - ref_pg_015           预估 4.1 min
+  - ref_pg_030           预估 4.1 min
+  - wide_lstm            预估 4.1 min
+  - wide_pg_005          预估 4.1 min
+  - wide_pg_015          预估 4.1 min
+  - wide_pg_030          预估 4.1 min
+  - tri_lstm             预估 4.1 min
+  - tri_pg_005           预估 4.1 min
+  - tri_pg_015           预估 4.1 min
+  - tri_pg_030           预估 4.1 min
+[start] ctrl_lowpass  (运行中 1)
+[done ] ctrl_lowpass  用时 1635s  (已完成 1/21, 已过 27.3 min)
+[start] ctrl_shuffle  (运行中 1)
+[done ] ctrl_shuffle  用时 1655s  (已完成 2/21, 已过 54.8 min)
+[start] rob_lstm  (运行中 1)
+[done ] rob_lstm  用时 1210s  (已完成 3/21, 已过 75.0 min)
+[start] rob_pg  (运行中 1)
+[done ] rob_pg  用时 1245s  (已完成 4/21, 已过 95.8 min)
+[start] struct_lstm  (运行中 1)
+[done ] struct_lstm  用时 255s  (已完成 5/21, 已过 100.0 min)
+[start] struct_pg_000  (运行中 1)
+[done ] struct_pg_000  用时 265s  (已完成 6/21, 已过 104.4 min)
+[start] struct_pg_010  (运行中 1)
+[done ] struct_pg_010  用时 260s  (已完成 7/21, 已过 108.8 min)
+[start] struct_pg_020  (运行中 1)
+[done ] struct_pg_020  用时 265s  (已完成 8/21, 已过 113.2 min)
+[start] struct_pg_030  (运行中 1)
+[done ] struct_pg_030  用时 265s  (已完成 9/21, 已过 117.6 min)
+[start] ref_lstm  (运行中 1)
+[done ] ref_lstm  用时 255s  (已完成 10/21, 已过 121.8 min)
+[start] ref_pg_005  (运行中 1)
+[done ] ref_pg_005  用时 260s  (已完成 11/21, 已过 126.2 min)
+[start] ref_pg_015  (运行中 1)
+[done ] ref_pg_015  用时 260s  (已完成 12/21, 已过 130.5 min)
+[start] ref_pg_030  (运行中 1)
+[done ] ref_pg_030  用时 275s  (已完成 13/21, 已过 135.1 min)
+[start] wide_lstm  (运行中 1)
+[done ] wide_lstm  用时 255s  (已完成 14/21, 已过 139.4 min)
+[start] wide_pg_005  (运行中 1)
+[done ] wide_pg_005  用时 265s  (已完成 15/21, 已过 143.8 min)
+[start] wide_pg_015  (运行中 1)
+[done ] wide_pg_015  用时 265s  (已完成 16/21, 已过 148.2 min)
+[start] wide_pg_030  (运行中 1)
+[done ] wide_pg_030  用时 265s  (已完成 17/21, 已过 152.6 min)
+[start] tri_lstm  (运行中 1)
+[done ] tri_lstm  用时 255s  (已完成 18/21, 已过 156.9 min)
+[start] tri_pg_005  (运行中 1)
+[done ] tri_pg_005  用时 265s  (已完成 19/21, 已过 161.3 min)
+[start] tri_pg_015  (运行中 1)
+[done ] tri_pg_015  用时 265s  (已完成 20/21, 已过 165.7 min)
+[start] tri_pg_030  (运行中 1)
+[done ] tri_pg_030  用时 260s  (已完成 21/21, 已过 170.0 min)
+
+======================================================================
+全部结束：成功 21，失败 0，总用时 170.0 min
+======================================================================

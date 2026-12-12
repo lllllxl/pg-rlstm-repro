@@ -1,0 +1,9 @@
+
+===== start 2026-12-08 02:37:44 =====
+  [struct_pg_010] run 1/4 (seed_idx=0) RMSE=2.2448 MAE=1.4047 (63s)
+  [struct_pg_010] run 2/4 (seed_idx=1) RMSE=2.2826 MAE=1.4426 (59s)
+  [struct_pg_010] run 3/4 (seed_idx=2) RMSE=2.2888 MAE=1.4476 (59s)
+  [struct_pg_010] run 4/4 (seed_idx=3) RMSE=2.3544 MAE=1.4153 (59s)
+[done] struct_pg_010 -> D:\soft\PG_RLSTM_All\current\results\rev\struct_pg_010.json
+[struct_pg_010] 总耗时 252s
+===== exit 0 (260s) =====

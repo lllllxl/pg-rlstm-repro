@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="183mm" height="202.4mm" viewBox="0 0 518.74 574"
+     font-family="Arial, Helvetica, sans-serif">
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2d3748"/>
+    </marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.2" markerHeight="4.2"
+            orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+
+  <!-- ================= (a) Sensor readings ================= -->
+  <g id="c:sensor">
+    <rect x="8" y="20" width="160" height="120" rx="3" fill="none" stroke="#9aa5b1" stroke-width="0.6"/>
+    <text x="88" y="30" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#1a202c">Sensor readings</text>
+
+    <text x="88" y="41" text-anchor="middle" font-size="5.5" fill="#1a202c">noise-free hysteretic output y</text>
+    <path d="M 18 56 Q 36 45 54 56 T 90 56 T 126 56 T 160 52" fill="none" stroke="#4a5568" stroke-width="0.7"/>
+
+    <path d="M 88 61 L 88 67.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/>
+    <text x="94" y="67" font-size="5.5" fill="#1a202c">+ d(t) + ε(t)</text>
+
+    <text x="88" y="78" text-anchor="middle" font-size="5.5" fill="#1a202c">measured signal z</text>
+    <path d="M 18 101 L 24 97 L 30 102 L 36 95 L 42 100 L 48 93 L 54 98 L 60 91 L 66 96 L 72 89 L 78 94 L 84 88 L 90 93 L 96 87 L 102 92 L 108 86 L 114 91 L 120 85 L 126 90 L 132 84 L 138 89 L 144 83 L 150 88 L 156 82"
+          fill="none" stroke="#4a5568" stroke-width="0.6"/>
+
+    <text x="88" y="114" text-anchor="middle" font-size="6" fill="#1a202c">z(t) = y(t) + d(t) + ε(t)</text>
+    <text x="88" y="124" text-anchor="middle" font-size="5.5" fill="#1a202c">d : slow drift · ε : angle-dependent noise</text>
+    <text x="88" y="134" text-anchor="middle" font-size="5.5" fill="#1a202c">window z(t−T+1) … z(t)</text>
+  </g>
+
+  <!-- ================= (b) Physics prior — Bouc-Wen cell [ACCENT] ================= -->
+  <g id="c:prior">
+    <rect x="174" y="20" width="160" height="120" rx="3" fill="none" stroke="#9aa5b1" stroke-width="0.6"/>
+    <text x="254" y="30" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#1a202c">Physics prior — Bouc–Wen cell</text>
+
+    <text x="184" y="40" font-size="5.5" fill="#1a202c">θ(t)</text>
+    <rect x="184" y="44" width="24" height="13" rx="1.5" fill="#f2f4f6" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="196" y="53" text-anchor="middle" font-size="5.5" fill="#1a202c">d/dt</text>
+
+    <path d="M 208 50.5 L 215.6 50.5" fill="none" stroke="#2d3748" stroke-width="0.6" marker-end="url(#ahs)"/>
+    <text x="211" y="46" text-anchor="middle" font-size="5.5" fill="#1a202c">ẋ</text>
+
+    <rect x="216" y="44" width="56" height="13" rx="1.5" fill="#fce4b0" stroke="#c8892b" stroke-width="0.6"/>
+    <text x="244" y="53" text-anchor="middle" font-size="5.5" fill="#1a202c">Bouc–Wen RHS</text>
+
+    <path d="M 272 50.5 L 279.6 50.5" fill="none" stroke="#2d3748" stroke-width="0.6" marker-end="url(#ahs)"/>
+    <rect x="280" y="44" width="44" height="13" rx="1.5" fill="#fce4b0" stroke="#c8892b" stroke-width="0.6"/>
+    <text x="302" y="53" text-anchor="middle" font-size="5.5" fill="#1a202c">RK4 ×4</text>
+
+    <path d="M 302 57 L 302 66 L 244 66 L 244 57.6" fill="none" stroke="#4a5568" stroke-width="0.6"
+          marker-end="url(#ahs)"/>
+    <text x="306" y="65" font-size="5.5" fill="#1a202c">h</text>
+
+    <text x="254" y="79" text-anchor="middle" font-size="5.5" fill="#1a202c">state h is integrated step by step</text>
+
+    <text x="184" y="92" font-size="5.5" fill="#1a202c">dh/dt = Aẋ − β|ẋ||h|ⁿ⁻¹h − γẋ|h|ⁿ</text>
+    <text x="184" y="102" font-size="5.5" fill="#1a202c">y = α·θ + (1−α)·h</text>
+
+    <rect x="182" y="108" width="144" height="24" rx="1.5" fill="#fce4b0" stroke="#c8892b" stroke-width="0.6"/>
+    <text x="254" y="118" text-anchor="middle" font-size="5.5" fill="#1a202c">mismatch δ : θ′ = θ ⊙ (1 + δ·u)</text>
+    <text x="254" y="127" text-anchor="middle" font-size="5.5" fill="#1a202c">δ = 0 oracle · δ &gt; 0 calibration error</text>
+  </g>
+
+  <!-- ================= (h) Compared models ================= -->
+  <g id="c:models">
+    <rect x="352" y="20" width="158" height="120" rx="3" fill="none" stroke="#9aa5b1" stroke-width="0.6"/>
+    <text x="431" y="30" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#1a202c">Compared models</text>
+
+    <text x="360" y="41" font-size="5.5" font-weight="bold" fill="#1a202c">Model</text>
+    <text x="436" y="41" font-size="5.5" font-weight="bold" fill="#1a202c">reads</text>
+    <text x="482" y="41" font-size="5.5" font-weight="bold" fill="#1a202c">target</text>
+    <path d="M 360 45 L 502 45" fill="none" stroke="#9aa5b1" stroke-width="0.5"/>
+
+    <text x="360" y="55" font-size="5.5" fill="#1a202c">LSTM</text>
+    <text x="436" y="55" font-size="5.5" fill="#1a202c">z</text>
+    <text x="482" y="55" font-size="5.5" fill="#1a202c">θ</text>
+
+    <text x="360" y="64" font-size="5.5" fill="#1a202c">Dim-matched LSTM</text>
+    <text x="436" y="64" font-size="5.5" fill="#1a202c">z + 0</text>
+    <text x="482" y="64" font-size="5.5" fill="#1a202c">θ</text>
+
+    <text x="360" y="73" font-size="5.5" fill="#1a202c">TCN</text>
+    <text x="436" y="73" font-size="5.5" fill="#1a202c">z</text>
+    <text x="482" y="73" font-size="5.5" fill="#1a202c">θ</text>
+
+    <text x="360" y="82" font-size="5.5" fill="#1a202c">PA-LSTM</text>
+    <text x="436" y="82" font-size="5.5" fill="#1a202c">z</text>
+    <text x="482" y="82" font-size="5.5" fill="#1a202c">θ</text>
+
+    <rect x="357" y="87" width="148" height="11" rx="1.5" fill="#fce4b0" stroke="#c8892b" stroke-width="0.5"/>
+    <text x="360" y="95" font-size="5.5" font-weight="bold" fill="#1a202c">PG-RLSTM</text>
+    <text x="436" y="95" font-size="5.5" font-weight="bold" fill="#1a202c">z + y_prior</text>
+    <text x="482" y="95" font-size="5.5" font-weight="bold" fill="#1a202c">r</text>
+
+    <text x="431" y="112" text-anchor="middle" font-size="5.5" fill="#1a202c">Same 140,417-parameter backbone, same</text>
+    <text x="431" y="121" text-anchor="middle" font-size="5.5" fill="#1a202c">group-wise split, same schedule —</text>
+    <text x="431" y="130" text-anchor="middle" font-size="5.5" fill="#1a202c">only the physical guidance differs.</text>
+  </g>
+
+  <!-- ================= (c) Input assembly ================= -->
+  <g id="c:input">
+    <rect x="8" y="148" width="326" height="132" rx="3" fill="none" stroke="#9aa5b1" stroke-width="0.6"/>
+    <text x="171" y="158" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#1a202c">Input assembly</text>
+
+    <text x="100" y="171" text-anchor="middle" font-size="5.5" fill="#1a202c">sliding window over one group</text>
+    <rect x="20" y="176" width="160" height="10" rx="1.5" fill="#e7ebef" stroke="#9aa5b1" stroke-width="0.5"/>
+    <rect x="28" y="173" width="40" height="16" rx="1.5" fill="#fce4b0" stroke="#c8892b" stroke-width="0.6"/>
+    <rect x="56" y="173" width="40" height="16" rx="1.5" fill="#fce4b0" stroke="#c8892b" stroke-width="0.6" opacity="0.6"/>
+    <rect x="84" y="173" width="40" height="16" rx="1.5" fill="#fce4b0" stroke="#c8892b" stroke-width="0.6" opacity="0.3"/>
+    <text x="100" y="199" text-anchor="middle" font-size="5.5" fill="#1a202c">T = 30, stride 1, 1000 steps per group</text>
+    <text x="100" y="209" text-anchor="middle" font-size="5.5" fill="#1a202c">windows overlap by T − 1</text>
+
+    <path d="M 100 213 L 100 219.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/>
+
+    <text x="100" y="231" text-anchor="middle" font-size="5.5" fill="#1a202c">two channels stacked</text>
+    <g>
+      <rect x="34" y="236" width="13" height="16" fill="#e7ebef" stroke="#9aa5b1" stroke-width="0.5"/>
+      <rect x="49" y="236" width="13" height="16" fill="#e7ebef" stroke="#9aa5b1" stroke-width="0.5"/>
+      <rect x="64" y="236" width="13" height="16" fill="#e7ebef" stroke="#9aa5b1" stroke-width="0.5"/>
+      <rect x="79" y="236" width="13" height="16" fill="#e7ebef" stroke="#9aa5b1" stroke-width="0.5"/>
+      <rect x="94" y="236" width="13" height="16" fill="#e7ebef" stroke="#9aa5b1" stroke-width="0.5"/>
+      <rect x="109" y="236" width="13" height="16" fill="#e7ebef" stroke="#9aa5b1" stroke-width="0.5"/>
+      <rect x="124" y="236" width="13" height="16" fill="#e7ebef" stroke="#9aa5b1" stroke-width="0.5"/>
+      <rect x="139" y="236" width="13" height="16" fill="#e7ebef" stroke="#9aa5b1" stroke-width="0.5"/>
+
+      <rect x="34" y="254" width="13" height="16" fill="#fce4b0" stroke="#c8892b" stroke-width="0.5"/>
+      <rect x="49" y="254" width="13" height="16" fill="#fce4b0" stroke="#c8892b" stroke-width="0.5"/>
+      <rect x="64" y="254" width="13" height="16" fill="#fce4b0" stroke="#c8892b" stroke-width="0.5"/>
+      <rect x="79" y="254" width="13" height="16" fill="#fce4b0" stroke="#c8892b" stroke-width="0.5"/>
+      <rect x="94" y="254" width="13" height="16" fill="#fce4b0" stroke="#c8892b" stroke-width="0.5"/>
+      <rect x="109" y="254" width="13" height="16" fill="#fce4b0" stroke="#c8892b" stroke-width="0.5"/>
+      <rect x="124" y="254" width="13" height="16" fill="#fce4b0" stroke="#c8892b" stroke-width="0.5"/>
+      <rect x="139" y="254" width="13" height="16" fill="#fce4b0" stroke="#c8892b" stroke-width="0.5"/>
+    </g>
+    <text x="29" y="247" text-anchor="end" font-size="5.5" fill="#1a202c">z</text>
+    <text x="29" y="265" text-anchor="end" font-size="5.5" fill="#1a202c">y_p</text>
+    <text x="157" y="247" font-size="5.5" fill="#1a202c">···</text>
+    <text x="157" y="265" font-size="5.5" fill="#1a202c">···</text>
+
+    <rect x="204" y="166" width="122" height="24" rx="2" fill="#f2f4f6" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="265" y="181" text-anchor="middle" font-size="6" fill="#1a202c">X ∈ ℝ^(T×2)</text>
+
+    <rect x="204" y="198" width="122" height="26" rx="2" fill="#f2f4f6" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="265" y="209" text-anchor="middle" font-size="5.5" fill="#1a202c">normalised per channel</text>
+    <text x="265" y="219" text-anchor="middle" font-size="5.5" fill="#1a202c">with train-set statistics</text>
+
+    <rect x="204" y="232" width="122" height="40" rx="2" fill="#f2f4f6" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="265" y="243" text-anchor="middle" font-size="6" font-weight="bold" fill="#1a202c">Fairness controls</text>
+    <text x="265" y="253" text-anchor="middle" font-size="5.5" fill="#1a202c">LSTM baseline reads z only;</text>
+    <text x="265" y="262" text-anchor="middle" font-size="5.5" fill="#1a202c">dimension-matched control reads</text>
+    <text x="265" y="271" text-anchor="middle" font-size="5.5" fill="#1a202c">z plus an all-zero channel.</text>
+  </g>
+
+  <!-- ================= (g) Training target ================= -->
+  <g id="c:target">
+    <rect x="352" y="148" width="158" height="132" rx="3" fill="none" stroke="#9aa5b1" stroke-width="0.6"/>
+    <text x="431" y="158" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#1a202c">Training target</text>
+
+    <text x="431" y="171" text-anchor="middle" font-size="5.5" fill="#1a202c">ground truth θ(t)</text>
+    <path d="M 364 186 Q 382 175 400 186 T 436 186 T 472 186 T 500 182" fill="none" stroke="#4a5568" stroke-width="0.7"/>
+
+    <text x="431" y="203" text-anchor="middle" font-size="5.5" fill="#1a202c">minus prior y_prior(t)</text>
+    <path d="M 364 218 Q 382 207 400 218 T 436 218 T 472 218 T 500 214" fill="none" stroke="#c8892b" stroke-width="0.7"/>
+
+    <path d="M 431 226 L 431 232.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/>
+
+    <text x="431" y="244" text-anchor="middle" font-size="5.5" fill="#1a202c">residual r</text>
+    <path d="M 364 259 L 370 251 L 376 262 L 382 251 L 388 262 L 394 251 L 400 262 L 406 251 L 412 262 L 418 251 L 424 262 L 430 251 L 436 262 L 442 251 L 448 262 L 454 251 L 460 262 L 466 251 L 472 262 L 478 251 L 484 262 L 490 251 L 496 262"
+          fill="none" stroke="#4a5568" stroke-width="0.6"/>
+
+    <text x="431" y="274" text-anchor="middle" font-size="6" fill="#1a202c">r = θ(t) − y_prior(t)</text>
+  </g>
+
+  <!-- ================= (d) LSTM encoder — HERO ================= -->
+  <g id="c:lstm">
+    <rect x="8" y="294" width="326" height="182" rx="3" fill="none" stroke="#9aa5b1" stroke-width="0.6"/>
+    <text x="171" y="304" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#1a202c">LSTM encoder — one cell, repeated × T</text>
+
+    <rect x="16" y="310" width="186" height="120" rx="2" fill="#f2f4f6" stroke="#9aa5b1" stroke-width="0.5"/>
+
+    <!-- cell state -->
+    <path d="M 22 324 L 194 324" fill="none" stroke="#2d3748" stroke-width="0.8" marker-end="url(#ah)"/>
+    <text x="22" y="316" font-size="5.5" fill="#1a202c">C_(t−1)</text>
+    <text x="194" y="316" text-anchor="end" font-size="5.5" fill="#1a202c">C_t</text>
+
+    <!-- hidden state -->
+    <path d="M 22 416 L 194 416" fill="none" stroke="#2d3748" stroke-width="0.8" marker-end="url(#ah)"/>
+    <text x="22" y="412" font-size="5.5" fill="#1a202c">h_(t−1)</text>
+    <text x="194" y="412" text-anchor="end" font-size="5.5" fill="#1a202c">h_t</text>
+
+    <!-- u_t bus -->
+    <text x="22" y="358" font-size="5.5" fill="#1a202c">u_t</text>
+    <path d="M 34 356 L 186 356" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+    <path d="M 42 356 L 42 361.6" fill="none" stroke="#4a5568" stroke-width="0.5" marker-end="url(#ahs)"/>
+    <path d="M 80 356 L 80 361.6" fill="none" stroke="#4a5568" stroke-width="0.5" marker-end="url(#ahs)"/>
+    <path d="M 118 356 L 118 361.6" fill="none" stroke="#4a5568" stroke-width="0.5" marker-end="url(#ahs)"/>
+    <path d="M 184 356 L 184 361.6" fill="none" stroke="#4a5568" stroke-width="0.5" marker-end="url(#ahs)"/>
+
+    <!-- h_(t-1) bus -->
+    <path d="M 48 416 L 48 404 L 186 404" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+    <path d="M 42 404 L 42 378.6" fill="none" stroke="#4a5568" stroke-width="0.5" marker-end="url(#ahs)"/>
+    <path d="M 80 404 L 80 378.6" fill="none" stroke="#4a5568" stroke-width="0.5" marker-end="url(#ahs)"/>
+    <path d="M 118 404 L 118 378.6" fill="none" stroke="#4a5568" stroke-width="0.5" marker-end="url(#ahs)"/>
+    <path d="M 184 404 L 184 378.6" fill="none" stroke="#4a5568" stroke-width="0.5" marker-end="url(#ahs)"/>
+
+    <!-- four gates -->
+    <rect x="32" y="362" width="20" height="16" rx="1.5" fill="#ffffff" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="42" y="372.5" text-anchor="middle" font-size="6" fill="#1a202c">σ</text>
+    <rect x="70" y="362" width="20" height="16" rx="1.5" fill="#ffffff" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="80" y="372.5" text-anchor="middle" font-size="6" fill="#1a202c">σ</text>
+    <rect x="108" y="362" width="20" height="16" rx="1.5" fill="#ffffff" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="118" y="372.5" text-anchor="middle" font-size="5.5" fill="#1a202c">tanh</text>
+    <rect x="174" y="362" width="20" height="16" rx="1.5" fill="#ffffff" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="184" y="372.5" text-anchor="middle" font-size="6" fill="#1a202c">σ</text>
+
+    <!-- forget gate -->
+    <path d="M 42 362 L 42 330.5" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+    <circle cx="42" cy="324" r="6" fill="#ffffff" stroke="#2d3748" stroke-width="0.7"/>
+    <path d="M 38.8 320.8 L 45.2 327.2 M 45.2 320.8 L 38.8 327.2" fill="none" stroke="#1a202c" stroke-width="0.8"/>
+
+    <!-- i_t * C~_t -->
+    <path d="M 80 362 L 80 344 L 93 344" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+    <path d="M 118 362 L 118 344 L 105 344" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+    <circle cx="99" cy="344" r="6" fill="#ffffff" stroke="#2d3748" stroke-width="0.7"/>
+    <path d="M 95.8 340.8 L 102.2 347.2 M 102.2 340.8 L 95.8 347.2" fill="none" stroke="#1a202c" stroke-width="0.8"/>
+
+    <!-- add into cell state -->
+    <path d="M 99 338 L 99 330.5" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+    <circle cx="99" cy="324" r="6" fill="#fce4b0" stroke="#c8892b" stroke-width="0.8"/>
+    <path d="M 95 324 L 103 324 M 99 320 L 99 328" fill="none" stroke="#1a202c" stroke-width="0.9"/>
+
+    <!-- C_t -> tanh -> * o_t -->
+    <path d="M 160 324 L 160 341.6" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+    <rect x="150" y="342" width="20" height="14" rx="1.5" fill="#ffffff" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="160" y="351.5" text-anchor="middle" font-size="5.5" fill="#1a202c">tanh</text>
+    <path d="M 160 356 L 160 386.5" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+    <path d="M 184 378 L 184 393 L 166.5 393" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+    <circle cx="160" cy="393" r="6" fill="#ffffff" stroke="#2d3748" stroke-width="0.7"/>
+    <path d="M 156.8 389.8 L 163.2 396.2 M 163.2 389.8 L 156.8 396.2" fill="none" stroke="#1a202c" stroke-width="0.8"/>
+    <path d="M 160 399 L 160 416" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+
+    <!-- equations -->
+    <text x="210" y="320" font-size="6" font-weight="bold" fill="#1a202c">Gate equations</text>
+    <text x="210" y="332" font-size="5.5" fill="#1a202c">f_t = σ(W_f·[h_(t−1), u_t] + b_f)</text>
+    <text x="210" y="342" font-size="5.5" fill="#1a202c">i_t = σ(W_i·[h_(t−1), u_t] + b_i)</text>
+    <text x="210" y="352" font-size="5.5" fill="#1a202c">C̃_t = tanh(W_C·[h_(t−1), u_t] + b_C)</text>
+    <text x="210" y="362" font-size="5.5" fill="#1a202c">C_t = f_t ⊙ C_(t−1) + i_t ⊙ C̃_t</text>
+    <text x="210" y="372" font-size="5.5" fill="#1a202c">o_t = σ(W_o·[h_(t−1), u_t] + b_o)</text>
+    <text x="210" y="382" font-size="5.5" fill="#1a202c">h_t = o_t ⊙ tanh(C_t)</text>
+
+    <text x="210" y="398" font-size="6" font-weight="bold" fill="#1a202c">In this work</text>
+    <text x="210" y="410" font-size="5.5" fill="#1a202c">u_t = [z_t , y_prior,t]  (2 channels)</text>
+    <text x="210" y="420" font-size="5.5" fill="#1a202c">input = 2, hidden = 64, single layer</text>
+
+    <text x="171" y="448" text-anchor="middle" font-size="5.5" fill="#1a202c">no attention, no dense embedding path · H ∈ ℝ^(T×64) is flattened for the head</text>
+    <text x="171" y="460" text-anchor="middle" font-size="5.5" fill="#1a202c">LSTM 2→64 contributes 17,408 of the 140,417 backbone parameters</text>
+  </g>
+
+  <!-- ================= (e) Output head — Dense cell ================= -->
+  <g id="c:head">
+    <rect x="352" y="294" width="158" height="182" rx="3" fill="none" stroke="#9aa5b1" stroke-width="0.6"/>
+    <text x="431" y="304" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#1a202c">Output head — Dense cell</text>
+
+    <rect x="361" y="312" width="140" height="18" rx="2" fill="#f2f4f6" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="431" y="324" text-anchor="middle" font-size="6" fill="#1a202c">Flatten  T×64 → 1920</text>
+
+    <path d="M 431 330 L 431 338.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/>
+
+    <rect x="361" y="340" width="140" height="18" rx="2" fill="#f2f4f6" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="431" y="352" text-anchor="middle" font-size="6" fill="#1a202c">Dense 1920 → 64</text>
+
+    <g>
+      <circle cx="368" cy="366" r="4" fill="#ffffff" stroke="#4a5568" stroke-width="0.5"/>
+      <circle cx="368" cy="374" r="4" fill="#ffffff" stroke="#4a5568" stroke-width="0.5"/>
+      <circle cx="368" cy="382" r="4" fill="#ffffff" stroke="#4a5568" stroke-width="0.5"/>
+      <text x="368" y="368" text-anchor="middle" font-size="5.5" fill="#1a202c">x</text>
+      <text x="368" y="376" text-anchor="middle" font-size="5.5" fill="#1a202c">x</text>
+      <text x="368" y="384" text-anchor="middle" font-size="5.5" fill="#1a202c">x</text>
+      <path d="M 372 366 L 386 366 L 394.5 371.4" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+      <path d="M 372 374 L 394.5 374" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+      <path d="M 372 382 L 386 382 L 394.5 376.6" fill="none" stroke="#4a5568" stroke-width="0.5"/>
+      <circle cx="400" cy="374" r="5" fill="#ffffff" stroke="#2d3748" stroke-width="0.6"/>
+      <text x="400" y="376.5" text-anchor="middle" font-size="5.5" fill="#1a202c">Σ</text>
+      <text x="400" y="388" text-anchor="middle" font-size="5.5" fill="#1a202c">W·x + b</text>
+      <path d="M 405 374 L 412 374" fill="none" stroke="#4a5568" stroke-width="0.5" marker-end="url(#ahs)"/>
+      <rect x="413" y="368" width="24" height="12" rx="1.5" fill="#f2f4f6" stroke="#9aa5b1" stroke-width="0.5"/>
+      <text x="425" y="376.5" text-anchor="middle" font-size="5.5" fill="#1a202c">ReLU</text>
+      <path d="M 437 374 L 445 374" fill="none" stroke="#4a5568" stroke-width="0.5" marker-end="url(#ahs)"/>
+      <text x="451" y="376.5" font-size="5.5" fill="#1a202c">64 units</text>
+      <text x="431" y="400" text-anchor="middle" font-size="5.5" fill="#1a202c">122,944 parameters</text>
+    </g>
+
+    <path d="M 431 404 L 431 411.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/>
+
+    <rect x="361" y="413" width="140" height="18" rx="2" fill="#f2f4f6" stroke="#9aa5b1" stroke-width="0.5"/>
+    <text x="431" y="425" text-anchor="middle" font-size="6" fill="#1a202c">Dense 64 → 1   (65 params)</text>
+
+    <path d="M 431 431 L 431 438.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/>
+
+    <rect x="361" y="440" width="140" height="22" rx="2" fill="#fce4b0" stroke="#c8892b" stroke-width="0.6"/>
+    <text x="431" y="449" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#1a202c">r̂</text>
+    <text x="431" y="458" text-anchor="middle" font-size="5.5" fill="#1a202c">residual, normalised units</text>
+
+  </g>
+
+  <!-- ================= (f) Residual reconstruction [ACCENT] ================= -->
+  <g id="c:recon">
+    <rect x="8" y="484" width="502" height="80" rx="3" fill="none" stroke="#9aa5b1" stroke-width="0.6"/>
+    <text x="259" y="495" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#1a202c">Residual reconstruction</text>
+
+    <circle cx="40" cy="528" r="13" fill="#fce4b0" stroke="#c8892b" stroke-width="0.9"/>
+    <path d="M 33.5 528 L 46.5 528 M 40 521.5 L 40 534.5" fill="none" stroke="#1a202c" stroke-width="1.1"/>
+
+    <path d="M 53 528 L 66 528" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/>
+    <text x="72" y="526" font-size="6.5" fill="#1a202c">θ̂ = y_prior(t) + r̂</text>
+    <text x="72" y="537" font-size="5.5" fill="#1a202c">Eq. (5)</text>
+
+    <text x="140" y="526" font-size="5.5" fill="#1a202c">The prior is added back outside the network, so its physical</text>
+    <text x="140" y="537" font-size="5.5" fill="#1a202c">scale is preserved and the network only learns a correction.</text>
+
+    <text x="497" y="526" text-anchor="end" font-size="5.5" fill="#1a202c">θ̂ is reported in degrees.</text>
+    <text x="497" y="537" text-anchor="end" font-size="5.5" fill="#1a202c">r̂ is normalised during training.</text>
+
+    <text x="259" y="554" text-anchor="middle" font-size="5.5" fill="#1a202c">Train and test parameter groups are separated before windowing, so no window spans both.</text>
+  </g>
+
+  <!-- ================= arrows ================= -->
+  <g id="e:a-to-c"><path d="M 88 140 L 88 146.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/></g>
+  <g id="e:b-to-c"><path d="M 254 140 L 254 146.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/></g>
+  <g id="e:c-to-d"><path d="M 171 280 L 171 292.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/></g>
+  <g id="e:d-to-e"><path d="M 334 385 L 351.6 385" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/></g>
+  <g id="e:e-to-f"><path d="M 431 476 L 431 482.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/></g>
+
+  <g id="e:g-to-e">
+    <path d="M 431 280 L 431 292.6" fill="none" stroke="#2d3748" stroke-width="0.7"
+          stroke-dasharray="2.4,1.6" marker-end="url(#ah)"/>
+    <text x="437" y="288" font-size="5.5" fill="#1a202c">supervision</text>
+  </g>
+
+  <g id="e:prior-to-recon">
+    <path d="M 334 80 L 340 80 L 340 381.5" fill="none" stroke="#2d3748" stroke-width="0.7"/>
+    <path d="M 340 388.5 L 340 482.6" fill="none" stroke="#2d3748" stroke-width="0.7" marker-end="url(#ah)"/>
+    <rect x="324" y="140.2" width="32" height="8" fill="#ffffff"/>
+    <text x="340" y="146" text-anchor="middle" font-size="5.5" fill="#1a202c">y_prior(t)</text>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "job": "rob_pg",
+    "model": "pg_rlstm",
+    "kw": {
+      "target": "residual",
+      "include_prior": true
+    },
+    "delta": 0.05,
+    "epochs": 200,
+    "seeds": "s9000",
+    "start": 0,
+    "n": 4,
+    "channel": null,
+    "kind": "sim",
+    "n_groups": 300,
+    "sim_overrides": {
+      "noise_base_range": [
+        3.2,
+        3.2
+      ]
+    }
+  },
+  "runs": [
+    {
+      "rmse": 4.086206436157227,
+      "mae": 2.439342498779297,
+      "r2": 0.9774398383925037,
+      "train_seconds": 300.8973750472069,
+      "n_params": 140417,
+      "per_group_rmse_std": 2.511960544247087
+    },
+    {
+      "rmse": 4.103532314300537,
+      "mae": 2.4619476795196533,
+      "r2": 0.9772481174141637,
+      "train_seconds": 295.7580795288086,
+      "n_params": 140417,
+      "per_group_rmse_std": 2.5422876072074194
+    },
+    {
+      "rmse": 4.103341579437256,
+      "mae": 2.433859348297119,
+      "r2": 0.9772502309985721,
+      "train_seconds": 298.0215075016022,
+      "n_params": 140417,
+      "per_group_rmse_std": 2.5806067190995456
+    },
+    {
+      "rmse": 4.01470947265625,
+      "mae": 2.402381420135498,
+      "r2": 0.978222406718452,
+      "train_seconds": 296.9897344827652,
+      "n_params": 140417,
+      "per_group_rmse_std": 2.4965276996383663
+    }
+  ]
+}

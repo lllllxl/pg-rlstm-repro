@@ -1,0 +1,142 @@
+温度限流已启用：目标 80.0°C
+==========================================================================
+实验 04 鲁棒性分析 | 重复 5 次 | 先验失配 δ=0.05
+==========================================================================
+
+[freq]
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=81C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+    run 1/5  LSTM=4.6188  PG=3.5074
+    run 2/5  LSTM=4.4392  PG=3.4496
+温度限流已启用：目标 80.0°C
+==========================================================================
+实验 04 鲁棒性分析 | 重复 5 次 | 先验失配 δ=0.05
+==========================================================================
+[续跑] 已有分组 ['rate']
+
+[freq]
+    续跑：已有 2/5 轮
+    run 3/5  LSTM=4.5468  PG=3.5547
+    run 4/5  LSTM=4.3523  PG=3.5419
+    run 5/5  LSTM=4.4524  PG=3.5174
+  freq=0.3  LSTM=4.4819  PG-RLSTM=3.5142  提升=+21.6%  实测SNR=24.7 dB
+  [已落盘] freq=0.3
+    run 1/5  LSTM=4.5052  PG=3.0973
+    run 2/5  LSTM=4.5100  PG=2.9797
+    run 3/5  LSTM=4.5687  PG=3.0464
+    run 4/5  LSTM=4.4081  PG=2.9523
+    run 5/5  LSTM=4.3719  PG=2.9453
+  freq=0.6  LSTM=4.4728  PG-RLSTM=3.0042  提升=+32.8%  实测SNR=24.7 dB
+  [已落盘] freq=0.6
+    run 1/5  LSTM=4.3153  PG=2.2240
+    run 2/5  LSTM=4.2368  PG=2.1759
+    run 3/5  LSTM=4.3049  PG=2.3425
+    run 4/5  LSTM=4.2296  PG=2.2411
+    run 5/5  LSTM=4.2319  PG=2.4523
+  freq=1.0  LSTM=4.2637  PG-RLSTM=2.2872  提升=+46.4%  实测SNR=24.7 dB
+  [已落盘] freq=1.0
+
+[drift]
+    run 1/5  LSTM=4.7248  PG=4.0518
+    run 2/5  LSTM=4.5963  PG=4.2096
+    run 3/5  LSTM=4.6826  PG=4.2468
+    run 4/5  LSTM=4.7914  PG=4.1790
+    run 5/5  LSTM=4.7472  PG=4.1234
+  drift=0.5  LSTM=4.7084  PG-RLSTM=4.1621  提升=+11.6%  实测SNR=25.1 dB
+  [已落盘] drift=0.5
+      [thermal] T=79C idle_ratio=0.35 sleep=0.47s
+    run 1/5  LSTM=4.6848  PG=4.0694
+    run 2/5  LSTM=4.6348  PG=3.9892
+    run 3/5  LSTM=4.6933  PG=4.0483
+      [thermal] T=80C idle_ratio=0.35 sleep=0.46s
+    run 4/5  LSTM=4.6580  PG=4.0783
+    run 5/5  LSTM=4.6235  PG=4.0171
+  drift=1.0  LSTM=4.6589  PG-RLSTM=4.0405  提升=+13.3%  实测SNR=23.7 dB
+  [已落盘] drift=1.0
+    run 1/5  LSTM=4.7049  PG=3.9097
+    run 2/5  LSTM=4.6810  PG=3.9179
+    run 3/5  LSTM=4.7038  PG=3.9891
+    run 4/5  LSTM=4.7234  PG=3.8888
+    run 5/5  LSTM=4.6873  PG=3.9434
+  drift=2.0  LSTM=4.7001  PG-RLSTM=3.9298  提升=+16.4%  实测SNR=20.5 dB
+  [已落盘] drift=2.0
+    run 1/5  LSTM=4.8358  PG=3.8498
+    run 2/5  LSTM=4.7071  PG=3.9460
+    run 3/5  LSTM=4.7727  PG=3.9702
+    run 4/5  LSTM=4.8692  PG=3.9554
+    run 5/5  LSTM=4.6917  PG=3.9189
+  drift=3.0  LSTM=4.7753  PG-RLSTM=3.9281  提升=+17.7%  实测SNR=17.8 dB
+  [已落盘] drift=3.0
+
+[noise_base]
+    run 1/5  LSTM=4.1116  PG=4.2266
+    run 2/5  LSTM=4.1245  PG=4.1556
+    run 3/5  LSTM=4.1934  PG=4.2994
+    run 4/5  LSTM=4.0984  PG=4.2383
+    run 5/5  LSTM=4.1436  PG=4.1417
+  noise_base=0.2  LSTM=4.1343  PG-RLSTM=4.2123  提升=-1.9%  实测SNR=29.7 dB
+  [已落盘] noise_base=0.2
+    run 1/5  LSTM=4.6808  PG=4.0944
+    run 2/5  LSTM=4.6174  PG=4.1955
+    run 3/5  LSTM=4.6370  PG=4.2331
+    run 4/5  LSTM=4.6205  PG=4.1442
+      [thermal] T=79C idle_ratio=0.35 sleep=0.49s
+    run 5/5  LSTM=4.6252  PG=4.1857
+  noise_base=0.5  LSTM=4.6362  PG-RLSTM=4.1706  提升=+10.0%  实测SNR=25.5 dB
+  [已落盘] noise_base=0.5
+    run 1/5  LSTM=5.2600  PG=4.0549
+    run 2/5  LSTM=5.3522  PG=4.0347
+    run 3/5  LSTM=5.5062  PG=4.1128
+      [thermal] T=79C idle_ratio=0.35 sleep=0.52s
+    run 4/5  LSTM=5.3393  PG=4.1230
+    run 5/5  LSTM=5.3489  PG=4.0129
+  noise_base=1.2  LSTM=5.3613  PG-RLSTM=4.0677  提升=+24.1%  实测SNR=19.0 dB
+  [已落盘] noise_base=1.2
+    run 1/5  LSTM=5.7166  PG=4.1337
+    run 2/5  LSTM=5.6950  PG=3.9856
+    run 3/5  LSTM=5.7404  PG=4.0568
+    run 4/5  LSTM=5.7389  PG=4.1186
+    run 5/5  LSTM=5.7961  PG=4.0238
+  noise_base=1.8  LSTM=5.7374  PG-RLSTM=4.0637  提升=+29.2%  实测SNR=15.6 dB
+  [已落盘] noise_base=1.8
+    run 1/5  LSTM=6.3464  PG=4.0194
+    run 2/5  LSTM=6.4520  PG=3.9367
+    run 3/5  LSTM=6.4224  PG=4.1427
+    run 4/5  LSTM=6.5091  PG=4.0386
+    run 5/5  LSTM=6.2345  PG=4.0655
+  noise_base=3.2  LSTM=6.3929  PG-RLSTM=4.0406  提升=+36.8%  实测SNR=10.7 dB
+  [已落盘] noise_base=3.2
+
+[训练数据比例]
+    run 1/5  PG=5.3387
+    run 2/5  PG=5.3674
+    run 3/5  PG=5.4185
+    run 4/5  PG=5.3000
+    run 5/5  PG=5.3565
+  ratio=0.1  PG-RLSTM=5.3562  [已落盘]
+    run 1/5  PG=4.8870
+    run 2/5  PG=4.7849
+    run 3/5  PG=4.8225
+    run 4/5  PG=4.7305
+      [thermal] T=79C idle_ratio=0.35 sleep=0.27s
+    run 5/5  PG=4.9414
+  ratio=0.3  PG-RLSTM=4.8333  [已落盘]
+    run 1/5  PG=4.4168
+    run 2/5  PG=4.1480
+    run 3/5  PG=4.4663
+    run 4/5  PG=4.3332
+    run 5/5  PG=4.4204
+  ratio=0.5  PG-RLSTM=4.3569  [已落盘]
+    run 1/5  PG=4.1539
+    run 2/5  PG=4.0699
+    run 3/5  PG=4.1930
+    run 4/5  PG=4.1777
+    run 5/5  PG=4.1901
+  ratio=0.7  PG-RLSTM=4.1569  [已落盘]
+
+结果已保存：D:\soft\PG_RLSTM_All\current\results\exp04_robustness_full.json

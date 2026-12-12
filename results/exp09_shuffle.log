@@ -1,0 +1,37 @@
+D:\soft\PG_RLSTM_All\current\.venv\Lib\site-packages\scipy\stats\_wilcoxon.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+样本划分：训练 [0, 2, 3, 4, 5, 6, 7, 9, 10, 11, 15] / 测试 [1, 8, 12, 13, 14]
+
+[lstm_ref] 沿用已有结果（10 次运行）
+
+[dim_matched_ref] 沿用已有结果（10 次运行）
+
+[ctrl_lowpass] 沿用已有结果（10 次运行）
+
+[ctrl_shuffle]
+  run 1/10  RMSE=0.0253  MAE=0.0182
+  run 2/10  RMSE=0.0221  MAE=0.0118
+  run 3/10  RMSE=0.0216  MAE=0.0099
+  run 4/10  RMSE=0.0307  MAE=0.0191
+  run 5/10  RMSE=0.0217  MAE=0.0136
+  run 6/10  RMSE=0.0259  MAE=0.0105
+  run 7/10  RMSE=0.0134  MAE=0.0085
+  run 8/10  RMSE=0.0174  MAE=0.0084
+  run 9/10  RMSE=0.0194  MAE=0.0114
+  run 10/10  RMSE=0.0220  MAE=0.0115
+
+==========================================================================
+方法                                    RMSE                 MAE
+--------------------------------------------------------------------------
+lstm_ref                    0.0212 ±0.0038      0.0101
+dim_matched_ref             0.0193 ±0.0031      0.0095
+ctrl_lowpass                0.0168 ±0.0040      0.0102
+ctrl_shuffle                0.0220 ±0.0048      0.0123
+dim_matched_ref      相对 LSTM：+9.2%
+ctrl_lowpass         相对 LSTM：+20.7%
+ctrl_shuffle         相对 LSTM：-3.5%
+Wilcoxon dim_matched_ref: vs LSTM p=0.2324  vs dim-matched p=1.0000
+Wilcoxon ctrl_lowpass: vs LSTM p=0.0059  vs dim-matched p=0.1602
+Wilcoxon ctrl_shuffle: vs LSTM p=0.3750  vs dim-matched p=0.3223
+
+结果已保存：D:\soft\PG_RLSTM_All\current\results\exp09_real_controls_full.json

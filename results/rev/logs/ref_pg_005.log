@@ -1,0 +1,9 @@
+
+===== start 2026-12-08 02:55:09 =====
+  [ref_pg_005] run 1/4 (seed_idx=0) RMSE=4.3793 MAE=2.9443 (63s)
+  [ref_pg_005] run 2/4 (seed_idx=1) RMSE=4.3823 MAE=3.0526 (59s)
+  [ref_pg_005] run 3/4 (seed_idx=2) RMSE=4.2761 MAE=2.8800 (59s)
+  [ref_pg_005] run 4/4 (seed_idx=3) RMSE=4.2391 MAE=2.8710 (59s)
+[done] ref_pg_005 -> D:\soft\PG_RLSTM_All\current\results\rev\ref_pg_005.json
+[ref_pg_005] 总耗时 252s
+===== exit 0 (260s) =====

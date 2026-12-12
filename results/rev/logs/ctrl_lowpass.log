@@ -1,0 +1,13 @@
+
+===== start 2026-12-08 00:38:51 =====
+  [ctrl_lowpass] run 1/8 (seed_idx=0) RMSE=4.4989 MAE=2.8614 (797s)
+
+===== start 2026-12-08 00:53:18 =====
+  [ctrl_lowpass] run 2/6 (seed_idx=1) RMSE=4.5329 MAE=2.9068 (301s)
+  [ctrl_lowpass] run 3/6 (seed_idx=2) RMSE=4.5060 MAE=2.9015 (318s)
+  [ctrl_lowpass] run 4/6 (seed_idx=3) RMSE=4.5024 MAE=2.8333 (307s)
+  [ctrl_lowpass] run 5/6 (seed_idx=4) RMSE=4.5892 MAE=2.9084 (306s)
+  [ctrl_lowpass] run 6/6 (seed_idx=5) RMSE=4.5819 MAE=2.9409 (305s)
+[done] ctrl_lowpass -> D:\soft\PG_RLSTM_All\current\results\rev\ctrl_lowpass.json
+[ctrl_lowpass] 总耗时 1625s
+===== exit 0 (1635s) =====

@@ -1,0 +1,4 @@
+trial_b_FlexiForce_amplifier_rf_3k.txt	https://data.mendeley.com/public-files/datasets/6zs576k4bc/files/28549859-0a30-41a6-adf3-c21dff932e68/file_downloaded
+trial_b_FlexiForce_divider_rd_10k.txt	https://data.mendeley.com/public-files/datasets/6zs576k4bc/files/778ee5b4-456f-471f-a392-85ef2de21787/file_downloaded
+trial_b_Interlink_amplifier_rf_840.txt	https://data.mendeley.com/public-files/datasets/6zs576k4bc/files/ea3e0176-442e-45c1-83b6-9b510dd22f7c/file_downloaded
+trial_b_Interlink_divider_rd_2200.txt	https://data.mendeley.com/public-files/datasets/6zs576k4bc/files/3ab03ff2-9c3e-4964-bd4d-f15c786dd016/file_downloaded

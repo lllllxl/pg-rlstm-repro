@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 880" width="1460" height="880"
+     font-family="Arial, Helvetica, 'Segoe UI', sans-serif">
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4a5568"/>
+    </marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f855a"/>
+    </marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#c53030"/>
+    </marker>
+    <marker id="arB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#3182ce"/>
+    </marker>
+    <marker id="arS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7f8ea3"/>
+    </marker>
+
+    <!-- 3D 张量块 -->
+    <g id="blkBlue">
+      <rect x="6" y="-6" width="46" height="36" rx="3" fill="#b8c9e8" stroke="#6b8fd4" stroke-width="1"/>
+      <rect x="3" y="-3" width="46" height="36" rx="3" fill="#cdd9f0" stroke="#6b8fd4" stroke-width="1"/>
+      <rect x="0" y="0" width="46" height="36" rx="3" fill="#dae2f3" stroke="#6b8fd4" stroke-width="1.2"/>
+    </g>
+    <g id="blkGreen">
+      <rect x="6" y="-6" width="46" height="36" rx="3" fill="#a9d4b4" stroke="#4f9d6e" stroke-width="1"/>
+      <rect x="3" y="-3" width="46" height="36" rx="3" fill="#c3e3cd" stroke="#4f9d6e" stroke-width="1"/>
+      <rect x="0" y="0" width="46" height="36" rx="3" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="1.2"/>
+    </g>
+    <g id="blkPurple">
+      <rect x="6" y="-6" width="46" height="36" rx="3" fill="#c9b3d1" stroke="#8e5fa8" stroke-width="1"/>
+      <rect x="3" y="-3" width="46" height="36" rx="3" fill="#dbc8e2" stroke="#8e5fa8" stroke-width="1"/>
+      <rect x="0" y="0" width="46" height="36" rx="3" fill="#e3d5e6" stroke="#8e5fa8" stroke-width="1.2"/>
+    </g>
+    <g id="blkTeal">
+      <rect x="6" y="-6" width="46" height="36" rx="3" fill="#9fc9c6" stroke="#3d8a86" stroke-width="1"/>
+      <rect x="3" y="-3" width="46" height="36" rx="3" fill="#b9dad7" stroke="#3d8a86" stroke-width="1"/>
+      <rect x="0" y="0" width="46" height="36" rx="3" fill="#c6e3e1" stroke="#3d8a86" stroke-width="1.2"/>
+    </g>
+    <g id="blkPink">
+      <rect x="6" y="-6" width="46" height="36" rx="3" fill="#e2a9a5" stroke="#c0635e" stroke-width="1"/>
+      <rect x="3" y="-3" width="46" height="36" rx="3" fill="#eebcba" stroke="#c0635e" stroke-width="1"/>
+      <rect x="0" y="0" width="46" height="36" rx="3" fill="#f6ccc9" stroke="#c0635e" stroke-width="1.2"/>
+    </g>
+  </defs>
+
+  <!-- ================= 标题 ================= -->
+  <text x="730" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#2d3748">
+    Physics-Guided Residual LSTM (PG-RLSTM)
+  </text>
+
+  <!-- ================= (a) Sensor Readings ================= -->
+  <rect x="28" y="64" width="308" height="250" rx="12" fill="#fcf7f7" stroke="#b8a9a9"
+        stroke-width="1.6" stroke-dasharray="7,5"/>
+  <text x="182" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#5a4a4a">(a) Sensor Readings</text>
+
+  <rect x="48" y="102" width="268" height="86" rx="8" fill="#dae2f3" stroke="#6b8fd4" stroke-width="1.3"/>
+  <text x="182" y="122" text-anchor="middle" font-size="12.5" fill="#2c4a7a">Measured signal (corrupted)</text>
+  <polyline points="64,168 78,156 92,164 106,146 120,158 134,140 148,152 162,136 176,148 190,130 204,142 218,126 232,138 246,122 260,134 274,120 288,132 300,124"
+            fill="none" stroke="#e07a5f" stroke-width="1.7"/>
+  <text x="182" y="212" text-anchor="middle" font-size="14" fill="#2c4a7a" font-style="italic">z(t) = y(t) + d(t) + ε(t)</text>
+  <text x="182" y="232" text-anchor="middle" font-size="11" fill="#718096">drift + angle-dependent noise</text>
+
+  <use href="#blkBlue" x="112" y="246"/>
+  <use href="#blkBlue" x="170" y="246"/>
+  <text x="182" y="306" text-anchor="middle" font-size="11.5" fill="#5a4a4a">window  z(t−T+1) … z(t)</text>
+
+  <!-- ================= (b) Physics Prior Branch ================= -->
+  <rect x="356" y="64" width="308" height="250" rx="12" fill="#fcf7f7" stroke="#b8a9a9"
+        stroke-width="1.6" stroke-dasharray="7,5"/>
+  <text x="510" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#5a4a4a">(b) Physics Prior Branch</text>
+
+  <rect x="376" y="102" width="268" height="62" rx="8" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="1.3"/>
+  <text x="510" y="122" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#22543d">Bouc–Wen hysteresis model</text>
+  <text x="510" y="140" text-anchor="middle" font-size="10.5" fill="#2f6b4a">RK4 integration of Eq. (1)–(2)</text>
+  <text x="510" y="156" text-anchor="middle" font-size="10.5" fill="#4a7c5f">dh/dt = Aẋ − β|ẋ||h|ⁿ⁻¹h − γẋ|h|ⁿ</text>
+
+  <rect x="376" y="174" width="268" height="62" rx="8" fill="#fff1ca" stroke="#c2a03c" stroke-width="1.5"/>
+  <text x="510" y="195" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#8a6d1f">Parameter mismatch δ</text>
+  <text x="510" y="215" text-anchor="middle" font-size="13" fill="#8a6d1f" font-style="italic">θ′ = θ ⊙ (1 + δ·u)</text>
+  <text x="510" y="231" text-anchor="middle" font-size="10.5" fill="#9a7f2e">u ~ U(−1, 1),  element-wise</text>
+
+  <use href="#blkGreen" x="440" y="246"/>
+  <use href="#blkGreen" x="498" y="246"/>
+  <text x="510" y="306" text-anchor="middle" font-size="11.5" fill="#22543d" font-style="italic">y_prior(t−T+1) … y_prior(t)</text>
+
+  <!-- ================= (c) Input Assembly  (宽 = a + b) ================= -->
+  <rect x="28" y="338" width="636" height="404" rx="12" fill="#fcf7f7" stroke="#b8a9a9"
+        stroke-width="1.6" stroke-dasharray="7,5"/>
+  <text x="346" y="362" text-anchor="middle" font-size="15" font-weight="bold" fill="#5a4a4a">(c) Input Assembly</text>
+  <text x="346" y="382" text-anchor="middle" font-size="11.5" fill="#718096">two channels stacked over T = 30 time steps</text>
+
+  <!--  列 1：通道块  -->
+  <text x="140" y="410" text-anchor="middle" font-size="12" fill="#2c4a7a">ch 1 :  z window</text>
+  <use href="#blkBlue" x="56" y="424"/>
+  <use href="#blkBlue" x="106" y="424"/>
+  <use href="#blkBlue" x="156" y="424"/>
+
+  <text x="140" y="494" text-anchor="middle" font-size="12" fill="#22543d">ch 2 :  y_prior window</text>
+  <use href="#blkGreen" x="56" y="508"/>
+  <use href="#blkGreen" x="106" y="508"/>
+  <use href="#blkGreen" x="156" y="508"/>
+
+  <rect x="56" y="570" width="176" height="66" rx="8" fill="#fff1ca" stroke="#c2a03c" stroke-width="1.3"/>
+  <text x="144" y="596" text-anchor="middle" font-size="14" fill="#8a6d1f" font-style="italic">X ∈ ℝ^(T×2)</text>
+  <text x="144" y="618" text-anchor="middle" font-size="11" fill="#9a7f2e">T = 30 time steps</text>
+
+  <rect x="56" y="648" width="176" height="74" rx="8" fill="#f0efea" stroke="#a8a29e" stroke-width="1.1"/>
+  <text x="144" y="670" text-anchor="middle" font-size="11" fill="#44403c">LSTM baseline sees</text>
+  <text x="144" y="687" text-anchor="middle" font-size="11" fill="#44403c">ch 1 only; dim-matched</text>
+  <text x="144" y="704" text-anchor="middle" font-size="11" fill="#44403c">control sees ch 1 + zeros</text>
+
+  <!--  列 2：滑窗简图 + 张量布局  -->
+  <rect x="252" y="398" width="188" height="150" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="346" y="418" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">Sliding window</text>
+  <rect x="264" y="432" width="164" height="14" rx="2" fill="#e7ebef" stroke="#7f8ea3" stroke-width="0.9"/>
+  <rect x="272" y="428" width="50" height="22" rx="2" fill="#fff1ca" stroke="#c2a03c" stroke-width="1.1"/>
+  <rect x="304" y="428" width="50" height="22" rx="2" fill="#fff1ca" stroke="#c2a03c" stroke-width="1.1" opacity="0.65"/>
+  <rect x="336" y="428" width="50" height="22" rx="2" fill="#fff1ca" stroke="#c2a03c" stroke-width="1.1" opacity="0.35"/>
+  <path d="M 272 462 L 304 462" fill="none" stroke="#7f8ea3" stroke-width="1.2" marker-end="url(#arS)"/>
+  <text x="322" y="466" font-size="9.5" fill="#64748b">stride 1</text>
+  <text x="346" y="488" text-anchor="middle" font-size="10.5" fill="#64748b">1000 steps per group</text>
+  <text x="346" y="505" text-anchor="middle" font-size="10.5" fill="#64748b">windows overlap by T−1</text>
+  <text x="346" y="524" text-anchor="middle" font-size="10" fill="#94a3b8">(split is by group, not window)</text>
+
+  <rect x="252" y="562" width="188" height="160" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="346" y="582" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">Tensor layout</text>
+  <!-- 2 × 8 网格 -->
+  <g>
+    <rect x="290" y="598" width="16" height="20" fill="#dae2f3" stroke="#6b8fd4" stroke-width="0.8"/>
+    <rect x="308" y="598" width="16" height="20" fill="#dae2f3" stroke="#6b8fd4" stroke-width="0.8"/>
+    <rect x="326" y="598" width="16" height="20" fill="#dae2f3" stroke="#6b8fd4" stroke-width="0.8"/>
+    <rect x="344" y="598" width="16" height="20" fill="#dae2f3" stroke="#6b8fd4" stroke-width="0.8"/>
+    <rect x="362" y="598" width="16" height="20" fill="#dae2f3" stroke="#6b8fd4" stroke-width="0.8"/>
+    <rect x="380" y="598" width="16" height="20" fill="#dae2f3" stroke="#6b8fd4" stroke-width="0.8"/>
+    <rect x="398" y="598" width="16" height="20" fill="#dae2f3" stroke="#6b8fd4" stroke-width="0.8"/>
+    <rect x="416" y="598" width="16" height="20" fill="#dae2f3" stroke="#6b8fd4" stroke-width="0.8"/>
+
+    <rect x="290" y="620" width="16" height="20" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="0.8"/>
+    <rect x="308" y="620" width="16" height="20" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="0.8"/>
+    <rect x="326" y="620" width="16" height="20" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="0.8"/>
+    <rect x="344" y="620" width="16" height="20" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="0.8"/>
+    <rect x="362" y="620" width="16" height="20" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="0.8"/>
+    <rect x="380" y="620" width="16" height="20" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="0.8"/>
+    <rect x="398" y="620" width="16" height="20" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="0.8"/>
+    <rect x="416" y="620" width="16" height="20" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="0.8"/>
+  </g>
+  <text x="284" y="612" text-anchor="end" font-size="10" fill="#2c4a7a">z</text>
+  <text x="284" y="634" text-anchor="end" font-size="10" fill="#22543d">y_p</text>
+  <text x="432" y="613" font-size="11" fill="#94a3b8">···</text>
+  <text x="432" y="635" font-size="11" fill="#94a3b8">···</text>
+  <text x="346" y="660" text-anchor="middle" font-size="10.5" fill="#64748b">2 channels × T = 30 steps</text>
+  <text x="346" y="678" text-anchor="middle" font-size="10.5" fill="#64748b">normalised with train-set statistics</text>
+  <text x="346" y="700" text-anchor="middle" font-size="10" fill="#94a3b8">per-channel mean / std</text>
+
+  <!--  列 3：说明卡  -->
+  <rect x="460" y="398" width="184" height="96" rx="8" fill="#f0efea" stroke="#a8a29e" stroke-width="1.2"/>
+  <text x="552" y="420" text-anchor="middle" font-size="12" font-weight="bold" fill="#44403c">What δ means</text>
+  <text x="552" y="441" text-anchor="middle" font-size="11" fill="#44403c">δ = 0 → exact prior</text>
+  <text x="552" y="458" text-anchor="middle" font-size="11" fill="#44403c">(oracle view)</text>
+  <text x="552" y="478" text-anchor="middle" font-size="11" fill="#44403c">δ &gt; 0 → calibration</text>
+  <text x="552" y="492" text-anchor="middle" font-size="11" fill="#44403c">mismatch</text>
+
+  <rect x="460" y="508" width="184" height="84" rx="8" fill="#fff1ca" stroke="#c2a03c" stroke-width="1.2"/>
+  <text x="552" y="530" text-anchor="middle" font-size="12" font-weight="bold" fill="#8a6d1f">Prior as a feature</text>
+  <text x="552" y="551" text-anchor="middle" font-size="11" fill="#8a6d1f">The prior enters as an</text>
+  <text x="552" y="568" text-anchor="middle" font-size="11" fill="#8a6d1f">input channel, never as</text>
+  <text x="552" y="585" text-anchor="middle" font-size="11" fill="#8a6d1f">the prediction target.</text>
+
+  <rect x="460" y="606" width="184" height="116" rx="8" fill="#e6f4e7" stroke="#4f9d6e" stroke-width="1.2"/>
+  <text x="552" y="628" text-anchor="middle" font-size="12" font-weight="bold" fill="#22543d">Why it still helps</text>
+  <text x="552" y="649" text-anchor="middle" font-size="11" fill="#22543d">The prior carries the</text>
+  <text x="552" y="666" text-anchor="middle" font-size="11" fill="#22543d">hysteresis shape; the</text>
+  <text x="552" y="683" text-anchor="middle" font-size="11" fill="#22543d">network only has to learn</text>
+  <text x="552" y="700" text-anchor="middle" font-size="11" fill="#22543d">the correction r̂.</text>
+
+  <!-- ================= (d) LSTM Temporal Encoder ================= -->
+  <rect x="704" y="64" width="300" height="532" rx="12" fill="#fcf7f7" stroke="#b8a9a9"
+        stroke-width="1.6" stroke-dasharray="7,5"/>
+  <text x="854" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#5a4a4a">(d) LSTM Temporal Encoder</text>
+
+  <g>
+    <rect x="736" y="110" width="40" height="86" rx="5" fill="#e3d5e6" stroke="#8e5fa8" stroke-width="1.4"/>
+    <rect x="786" y="110" width="40" height="86" rx="5" fill="#e3d5e6" stroke="#8e5fa8" stroke-width="1.4"/>
+    <rect x="836" y="110" width="40" height="86" rx="5" fill="#e3d5e6" stroke="#8e5fa8" stroke-width="1.4"/>
+    <text x="890" y="160" text-anchor="middle" font-size="20" fill="#8e5fa8">···</text>
+    <rect x="906" y="110" width="40" height="86" rx="5" fill="#e3d5e6" stroke="#8e5fa8" stroke-width="1.4"/>
+    <text x="756" y="158" text-anchor="middle" font-size="12" fill="#5b2c6f" font-style="italic">h</text>
+    <text x="806" y="158" text-anchor="middle" font-size="12" fill="#5b2c6f" font-style="italic">h</text>
+    <text x="856" y="158" text-anchor="middle" font-size="12" fill="#5b2c6f" font-style="italic">h</text>
+    <text x="926" y="158" text-anchor="middle" font-size="12" fill="#5b2c6f" font-style="italic">h</text>
+    <text x="756" y="214" text-anchor="middle" font-size="10.5" fill="#718096">t−T+1</text>
+    <text x="806" y="214" text-anchor="middle" font-size="10.5" fill="#718096">t−T+2</text>
+    <text x="856" y="214" text-anchor="middle" font-size="10.5" fill="#718096">t−T+3</text>
+    <text x="926" y="214" text-anchor="middle" font-size="10.5" fill="#718096">t</text>
+  </g>
+
+  <rect x="736" y="234" width="236" height="52" rx="8" fill="#e3d5e6" stroke="#8e5fa8" stroke-width="1.3"/>
+  <text x="854" y="255" text-anchor="middle" font-size="12.5" fill="#5b2c6f">single layer</text>
+  <text x="854" y="274" text-anchor="middle" font-size="12" fill="#6b3d80">input = 2 ,  hidden = 64</text>
+
+  <use href="#blkPurple" x="796" y="306"/>
+  <use href="#blkPurple" x="846" y="306"/>
+  <text x="854" y="372" text-anchor="middle" font-size="13" fill="#5b2c6f" font-style="italic">H ∈ ℝ^(T×64)</text>
+
+  <rect x="736" y="392" width="236" height="36" rx="6" fill="#f0efea" stroke="#a8a29e" stroke-width="1.1"/>
+  <text x="854" y="415" text-anchor="middle" font-size="11.5" fill="#57534e">no attention · no dense embedding path</text>
+
+  <!-- 简图：隐状态传递 -->
+  <rect x="736" y="444" width="236" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="854" y="466" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">Hidden-state recurrence</text>
+  <g>
+    <circle cx="772" cy="500" r="13" fill="#e3d5e6" stroke="#8e5fa8" stroke-width="1.2"/>
+    <circle cx="822" cy="500" r="13" fill="#e3d5e6" stroke="#8e5fa8" stroke-width="1.2"/>
+    <circle cx="872" cy="500" r="13" fill="#e3d5e6" stroke="#8e5fa8" stroke-width="1.2"/>
+    <circle cx="922" cy="500" r="13" fill="#e3d5e6" stroke="#8e5fa8" stroke-width="1.2"/>
+    <text x="772" y="504" text-anchor="middle" font-size="11" fill="#5b2c6f" font-style="italic">h</text>
+    <text x="822" y="504" text-anchor="middle" font-size="11" fill="#5b2c6f" font-style="italic">h</text>
+    <text x="872" y="504" text-anchor="middle" font-size="11" fill="#5b2c6f" font-style="italic">h</text>
+    <text x="922" y="504" text-anchor="middle" font-size="11" fill="#5b2c6f" font-style="italic">h</text>
+    <path d="M 786 500 L 807 500" fill="none" stroke="#8e5fa8" stroke-width="1.4" marker-end="url(#ar)"/>
+    <path d="M 836 500 L 857 500" fill="none" stroke="#8e5fa8" stroke-width="1.4" marker-end="url(#ar)"/>
+    <path d="M 886 500 L 907 500" fill="none" stroke="#8e5fa8" stroke-width="1.4" marker-end="url(#ar)"/>
+  </g>
+  <text x="854" y="534" text-anchor="middle" font-size="10.5" fill="#64748b">h_t depends on h_(t−1), so the</text>
+  <text x="854" y="551" text-anchor="middle" font-size="10.5" fill="#64748b">model carries hysteresis memory</text>
+  <text x="854" y="568" text-anchor="middle" font-size="10" fill="#94a3b8">across the whole window</text>
+
+  <!-- ================= (e) Output Head ================= -->
+  <rect x="1044" y="64" width="206" height="532" rx="12" fill="#fcf7f7" stroke="#b8a9a9"
+        stroke-width="1.6" stroke-dasharray="7,5"/>
+  <text x="1147" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#5a4a4a">(e) Output Head</text>
+
+  <rect x="1062" y="110" width="170" height="34" rx="6" fill="#c6e3e1" stroke="#3d8a86" stroke-width="1.3"/>
+  <text x="1147" y="132" text-anchor="middle" font-size="12" fill="#1f5f5c">Flatten  (T×64 = 1920)</text>
+
+  <rect x="1062" y="156" width="170" height="34" rx="6" fill="#c6e3e1" stroke="#3d8a86" stroke-width="1.3"/>
+  <text x="1147" y="178" text-anchor="middle" font-size="12" fill="#1f5f5c">Dense 1920 → 64  +  ReLU</text>
+
+  <rect x="1062" y="202" width="170" height="34" rx="6" fill="#c6e3e1" stroke="#3d8a86" stroke-width="1.3"/>
+  <text x="1147" y="224" text-anchor="middle" font-size="12" fill="#1f5f5c">Dense 64 → 1</text>
+
+  <use href="#blkTeal" x="1124" y="252"/>
+  <text x="1147" y="320" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f5f5c" font-style="italic">r̂</text>
+  <text x="1147" y="338" text-anchor="middle" font-size="11" fill="#3d8a86">residual only</text>
+
+  <!-- 简图：参数量 -->
+  <rect x="1062" y="358" width="170" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1147" y="379" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">Parameters</text>
+  <text x="1074" y="400" font-size="10.5" fill="#64748b">LSTM 2→64</text>
+  <text x="1220" y="400" text-anchor="end" font-size="10.5" fill="#334155">17,408</text>
+  <text x="1074" y="419" font-size="10.5" fill="#64748b">Dense 1920→64</text>
+  <text x="1220" y="419" text-anchor="end" font-size="10.5" fill="#334155">122,944</text>
+  <text x="1074" y="438" font-size="10.5" fill="#64748b">Dense 64→1</text>
+  <text x="1220" y="438" text-anchor="end" font-size="10.5" fill="#334155">65</text>
+  <line x1="1074" y1="447" x2="1220" y2="447" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1074" y="465" font-size="11" font-weight="bold" fill="#334155">total</text>
+  <text x="1220" y="465" text-anchor="end" font-size="11" font-weight="bold" fill="#334155">140,417</text>
+
+  <rect x="1062" y="494" width="170" height="82" rx="8" fill="#f0efea" stroke="#a8a29e" stroke-width="1.1"/>
+  <text x="1147" y="516" text-anchor="middle" font-size="11" fill="#44403c">r̂ is normalised;</text>
+  <text x="1147" y="534" text-anchor="middle" font-size="11" fill="#44403c">θ̂ is recovered in</text>
+  <text x="1147" y="552" text-anchor="middle" font-size="11" fill="#44403c">physical units (°)</text>
+
+  <!-- ================= (f) Reconstruction ================= -->
+  <rect x="1290" y="64" width="142" height="532" rx="12" fill="#fcf7f7" stroke="#b8a9a9"
+        stroke-width="1.6" stroke-dasharray="7,5"/>
+  <text x="1361" y="88" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5a4a4a">(f) Reconstruction</text>
+  <text x="1361" y="110" text-anchor="middle" font-size="11" fill="#9b3d38">Eq. (5)</text>
+
+  <circle cx="1361" cy="186" r="30" fill="#f6ccc9" stroke="#c0635e" stroke-width="2"/>
+  <text x="1361" y="197" text-anchor="middle" font-size="30" fill="#a33d38">+</text>
+
+  <text x="1361" y="244" text-anchor="middle" font-size="12" fill="#7a2a26" font-style="italic">θ̂ = y_prior(t) + r̂</text>
+
+  <use href="#blkPink" x="1338" y="270"/>
+  <text x="1361" y="338" text-anchor="middle" font-size="14" font-weight="bold" fill="#7a2a26" font-style="italic">θ̂</text>
+  <text x="1361" y="356" text-anchor="middle" font-size="10.5" fill="#9b3d38">angle estimate (°)</text>
+
+  <rect x="1302" y="378" width="118" height="66" rx="8" fill="#f0efea" stroke="#a8a29e" stroke-width="1.1"/>
+  <text x="1361" y="400" text-anchor="middle" font-size="10.5" fill="#44403c">prior is added back</text>
+  <text x="1361" y="417" text-anchor="middle" font-size="10.5" fill="#44403c">outside the network,</text>
+  <text x="1361" y="434" text-anchor="middle" font-size="10.5" fill="#44403c">not inside it</text>
+
+  <rect x="1302" y="458" width="118" height="118" rx="8" fill="#f6ccc9" stroke="#c0635e" stroke-width="1.1"/>
+  <text x="1361" y="480" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#7a2a26">Why residual?</text>
+  <text x="1361" y="501" text-anchor="middle" font-size="10.5" fill="#7a2a26">The network only</text>
+  <text x="1361" y="518" text-anchor="middle" font-size="10.5" fill="#7a2a26">corrects the prior,</text>
+  <text x="1361" y="535" text-anchor="middle" font-size="10.5" fill="#7a2a26">so the physical</text>
+  <text x="1361" y="552" text-anchor="middle" font-size="10.5" fill="#7a2a26">scale is preserved.</text>
+
+  <!-- ================= (g) Training Target ================= -->
+  <rect x="704" y="622" width="546" height="120" rx="12" fill="#fcf7f7" stroke="#b8a9a9"
+        stroke-width="1.6" stroke-dasharray="7,5"/>
+  <text x="977" y="646" text-anchor="middle" font-size="15" font-weight="bold" fill="#5a4a4a">(g) Training Target</text>
+
+  <rect x="724" y="660" width="250" height="68" rx="8" fill="#e7ebef" stroke="#7f8ea3" stroke-width="1.3"/>
+  <text x="849" y="686" text-anchor="middle" font-size="14" fill="#334155" font-style="italic">r = θ(t) − y_prior(t)</text>
+  <text x="849" y="708" text-anchor="middle" font-size="11" fill="#64748b">residual to be learned</text>
+
+  <rect x="990" y="660" width="240" height="68" rx="8" fill="#f0efea" stroke="#a8a29e" stroke-width="1.2"/>
+  <text x="1110" y="682" text-anchor="middle" font-size="11" fill="#44403c">ground truth θ(t) is never</text>
+  <text x="1110" y="700" text-anchor="middle" font-size="11" fill="#44403c">given to the network as input —</text>
+  <text x="1110" y="718" text-anchor="middle" font-size="11" fill="#44403c">only the (mismatched) prior is</text>
+
+  <!-- ================= 箭头 ================= -->
+  <!-- (a) → (c) -->
+  <path d="M 182 314 L 182 336" fill="none" stroke="#3182ce" stroke-width="2.2" marker-end="url(#arB)"/>
+  <!-- (b) → (c) -->
+  <path d="M 510 314 L 510 336" fill="none" stroke="#2f855a" stroke-width="2.2" marker-end="url(#arG)"/>
+  <!-- (c) → (d) -->
+  <path d="M 664 500 L 702 500" fill="none" stroke="#4a5568" stroke-width="2.2" marker-end="url(#ar)"/>
+  <!-- (d) → (e) -->
+  <path d="M 1004 300 L 1042 300" fill="none" stroke="#4a5568" stroke-width="2.2" marker-end="url(#ar)"/>
+  <!-- (e) → (f)  r̂ -->
+  <path d="M 1250 186 L 1288 186" fill="none" stroke="#4a5568" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="1269" y="178" text-anchor="middle" font-size="13" fill="#1f5f5c" font-style="italic">r̂</text>
+
+  <!-- (b) → (f)  y_prior(t)，沿顶部走 -->
+  <path d="M 510 64 L 510 48 L 1361 48 L 1361 62"
+        fill="none" stroke="#2f855a" stroke-width="2.2" marker-end="url(#arG)"/>
+  <text x="920" y="42" text-anchor="middle" font-size="12.5" fill="#22543d" font-style="italic">
+    y_prior(t)  —  current-step prior value
+  </text>
+
+  <!-- (g) → (e) 监督 -->
+  <path d="M 1147 622 L 1147 598" fill="none" stroke="#c53030" stroke-width="1.9"
+        stroke-dasharray="6,4" marker-end="url(#arR)"/>
+  <text x="1196" y="614" font-size="11" fill="#c53030">supervision</text>
+
+  <!-- ================= 图例 ================= -->
+  <rect x="28" y="766" width="1404" height="88" rx="10" fill="#f0efea" stroke="#a8a29e" stroke-width="1.4"/>
+  <text x="52" y="790" font-size="13" font-weight="bold" fill="#44403c">Legend</text>
+
+  <circle cx="52" cy="822" r="13" fill="#f6ccc9" stroke="#c0635e" stroke-width="1.6"/>
+  <text x="52" y="828" text-anchor="middle" font-size="17" fill="#a33d38">+</text>
+  <text x="74" y="827" font-size="12" fill="#44403c">element-wise addition</text>
+
+  <circle cx="246" cy="822" r="13" fill="#fff1ca" stroke="#c2a03c" stroke-width="1.6"/>
+  <text x="246" y="827" text-anchor="middle" font-size="14" fill="#8a6d1f">⊙</text>
+  <text x="268" y="827" font-size="12" fill="#44403c">element-wise product</text>
+
+  <path d="M 432 822 L 480 822" fill="none" stroke="#3182ce" stroke-width="2.2" marker-end="url(#arB)"/>
+  <text x="490" y="827" font-size="12" fill="#44403c">measured signal z</text>
+
+  <path d="M 632 822 L 680 822" fill="none" stroke="#2f855a" stroke-width="2.2" marker-end="url(#arG)"/>
+  <text x="690" y="827" font-size="12" fill="#44403c">physical prior y_prior</text>
+
+  <path d="M 852 822 L 900 822" fill="none" stroke="#c53030" stroke-width="1.9"
+        stroke-dasharray="6,4" marker-end="url(#arR)"/>
+  <text x="910" y="827" font-size="12" fill="#44403c">supervision</text>
+
+  <path d="M 1012 822 L 1060 822" fill="none" stroke="#4a5568" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="1070" y="827" font-size="12" fill="#44403c">hidden representation</text>
+
+  <text x="1418" y="800" text-anchor="end" font-size="11" fill="#57534e">
+    All compared models share an identical 140,417-parameter backbone
+  </text>
+  <text x="1418" y="818" text-anchor="end" font-size="11" fill="#57534e">
+    (LSTM 2→64 + Flatten + Dense 1920→64 + Dense 64→1);
+  </text>
+  <text x="1418" y="836" text-anchor="end" font-size="11" fill="#57534e">
+    baselines differ only in input channels and target form.
+  </text>
+</svg>

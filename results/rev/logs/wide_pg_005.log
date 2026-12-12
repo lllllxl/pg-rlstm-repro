@@ -1,0 +1,9 @@
+
+===== start 2026-12-08 03:12:39 =====
+  [wide_pg_005] run 1/4 (seed_idx=0) RMSE=5.1513 MAE=3.8327 (63s)
+  [wide_pg_005] run 2/4 (seed_idx=1) RMSE=5.2479 MAE=3.9349 (60s)
+  [wide_pg_005] run 3/4 (seed_idx=2) RMSE=5.3093 MAE=3.9218 (59s)
+  [wide_pg_005] run 4/4 (seed_idx=3) RMSE=5.2898 MAE=4.0121 (59s)
+[done] wide_pg_005 -> D:\soft\PG_RLSTM_All\current\results\rev\wide_pg_005.json
+[wide_pg_005] 总耗时 253s
+===== exit 0 (265s) =====

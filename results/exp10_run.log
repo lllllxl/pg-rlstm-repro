@@ -1,0 +1,48 @@
+D:\soft\PG_RLSTM_All\current\.venv\Lib\site-packages\scipy\stats\_wilcoxon.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+参数组 300：训练 210 / 测试 90
+
+[plain_lstm]
+  run 1/6  RMSE=4.7043  MAE=3.2175
+  run 2/6  RMSE=4.7389  MAE=3.2534
+  run 3/6  RMSE=4.7141  MAE=3.2517
+  run 4/6  RMSE=4.6588  MAE=3.1803
+  run 5/6  RMSE=4.8051  MAE=3.2457
+  run 6/6  RMSE=4.6751  MAE=3.1837
+
+[prior_direct]
+  run 1/6  RMSE=4.1370  MAE=2.5339
+  run 2/6  RMSE=4.1792  MAE=2.5603
+  run 3/6  RMSE=4.0871  MAE=2.5408
+  run 4/6  RMSE=4.1765  MAE=2.5691
+  run 5/6  RMSE=4.2040  MAE=2.5835
+  run 6/6  RMSE=4.1864  MAE=2.6364
+
+[lowpass]
+  run 1/6  RMSE=4.5272  MAE=2.8610
+  run 2/6  RMSE=4.4923  MAE=2.9042
+  run 3/6  RMSE=4.4271  MAE=2.8452
+  run 4/6  RMSE=4.6125  MAE=2.9195
+  run 5/6  RMSE=4.4609  MAE=2.8605
+  run 6/6  RMSE=4.4824  MAE=2.8122
+
+[shuffle]
+  run 1/6  RMSE=5.6484  MAE=4.0311
+  run 2/6  RMSE=5.6482  MAE=4.0207
+  run 3/6  RMSE=5.6538  MAE=4.0553
+  run 4/6  RMSE=5.6554  MAE=4.0528
+  run 5/6  RMSE=5.6774  MAE=4.0421
+  run 6/6  RMSE=5.8070  MAE=4.1257
+
+==========================================================================
+配置                                  RMSE      相对 plain          相对先验
+--------------------------------------------------------------------------
+plain_lstm                4.7161 ±0.0521         +0.0%        -13.3%
+prior_direct              4.1617 ±0.0427        +11.8%         +0.0%
+lowpass                   4.5004 ±0.0642         +4.6%         -8.1%
+shuffle                   5.6817 ±0.0623        -20.5%        -36.5%
+Wilcoxon prior_direct   vs plain p=0.0312  vs prior p=1.0000
+Wilcoxon lowpass        vs plain p=0.0312  vs prior p=0.0312
+Wilcoxon shuffle        vs plain p=0.0312  vs prior p=0.0312
+
+结果已保存：D:\soft\PG_RLSTM_All\current\results\exp10_table5_unified_full.json

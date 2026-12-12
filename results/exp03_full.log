@@ -1,0 +1,314 @@
+==========================================================================
+实验 03 独立消融 | 重复 10 次
+==========================================================================
+
+[full] pg_rlstm {'target': 'residual', 'include_prior': True}
+  run 1/10  RMSE=4.1539
+  run 2/10  RMSE=4.1853
+  run 3/10  RMSE=4.0699
+  run 4/10  RMSE=4.1926
+  run 5/10  RMSE=4.1930
+  run 6/10  RMSE=4.1161
+  run 7/10  RMSE=4.1777
+  run 8/10  RMSE=4.2966
+  run 9/10  RMSE=4.1901
+  run 10/10  RMSE=4.2120
+  [已落盘] exp03_ablation_full.json
+
+[no_residual] lstm {'target': 'direct', 'include_prior': True}
+  run 1/10  RMSE=4.0960
+  run 2/10  RMSE=4.1441
+  run 3/10  RMSE=4.1004
+  run 4/10  RMSE=4.1375
+  run 5/10  RMSE=4.1462
+  run 6/10  RMSE=4.3368
+  run 7/10  RMSE=4.1768
+  run 8/10  RMSE=4.1858
+温度限流已启用：目标 70.0°C
+==========================================================================
+实验 03 独立消融 | 重复 10 次
+==========================================================================
+[续跑] 已完成 ['full']
+
+[no_residual] lstm {'target': 'direct', 'include_prior': True}
+  续跑：已有 8/10 轮
+      [thermal] T=72C idle_ratio=0.35 sleep=0.50s
+      [thermal] T=71C idle_ratio=1.50 sleep=2.00s
+      [thermal] T=69C idle_ratio=1.15 sleep=1.63s
+      [thermal] T=71C idle_ratio=0.62 sleep=0.85s
+      [thermal] T=72C idle_ratio=1.33 sleep=1.62s
+      [thermal] T=70C idle_ratio=1.32 sleep=1.78s
+      [thermal] T=71C idle_ratio=0.80 sleep=1.03s
+      [thermal] T=68C idle_ratio=1.15 sleep=1.79s
+      [thermal] T=70C idle_ratio=0.62 sleep=0.89s
+      [thermal] T=70C idle_ratio=1.50 sleep=2.25s
+  run 9/10  RMSE=4.1711
+      [thermal] T=71C idle_ratio=0.70 sleep=1.00s
+      [thermal] T=70C idle_ratio=1.50 sleep=2.24s
+      [thermal] T=71C idle_ratio=0.10 sleep=0.13s
+      [thermal] T=67C idle_ratio=0.10 sleep=0.16s
+      [thermal] T=69C idle_ratio=0.98 sleep=1.61s
+      [thermal] T=70C idle_ratio=0.98 sleep=1.51s
+      [thermal] T=68C idle_ratio=1.15 sleep=2.01s
+      [thermal] T=70C idle_ratio=0.52 sleep=0.77s
+      [thermal] T=69C idle_ratio=0.70 sleep=1.01s
+      [thermal] T=69C idle_ratio=0.52 sleep=0.76s
+  run 10/10  RMSE=4.1724
+  [已落盘] exp03_ablation_full.json
+
+[no_prior] lstm {'target': 'direct', 'include_prior': False}
+      [thermal] T=69C idle_ratio=0.70 sleep=1.14s
+      [thermal] T=69C idle_ratio=1.05 sleep=1.45s
+      [thermal] T=71C idle_ratio=0.52 sleep=0.75s
+      [thermal] T=71C idle_ratio=0.70 sleep=0.90s
+      [thermal] T=70C idle_ratio=0.35 sleep=0.53s
+      [thermal] T=71C idle_ratio=0.88 sleep=1.13s
+      [thermal] T=68C idle_ratio=1.05 sleep=1.50s
+      [thermal] T=71C idle_ratio=0.88 sleep=1.22s
+      [thermal] T=71C idle_ratio=0.88 sleep=1.09s
+      [thermal] T=70C idle_ratio=0.53 sleep=0.67s
+  run 1/10  RMSE=4.7527
+      [thermal] T=69C idle_ratio=0.53 sleep=0.82s
+      [thermal] T=71C idle_ratio=1.05 sleep=1.36s
+      [thermal] T=70C idle_ratio=0.70 sleep=1.19s
+      [thermal] T=71C idle_ratio=1.05 sleep=1.47s
+      [thermal] T=70C idle_ratio=0.53 sleep=0.71s
+      [thermal] T=71C idle_ratio=1.23 sleep=1.54s
+      [thermal] T=69C idle_ratio=1.40 sleep=2.14s
+      [thermal] T=71C idle_ratio=0.35 sleep=0.47s
+      [thermal] T=70C idle_ratio=0.88 sleep=1.20s
+      [thermal] T=70C idle_ratio=0.70 sleep=0.97s
+  run 2/10  RMSE=4.7877
+      [thermal] T=70C idle_ratio=0.88 sleep=1.26s
+      [thermal] T=69C idle_ratio=0.53 sleep=0.81s
+      [thermal] T=72C idle_ratio=0.88 sleep=1.11s
+      [thermal] T=71C idle_ratio=0.88 sleep=1.21s
+      [thermal] T=71C idle_ratio=1.05 sleep=1.41s
+      [thermal] T=69C idle_ratio=1.05 sleep=1.57s
+      [thermal] T=70C idle_ratio=0.53 sleep=0.71s
+      [thermal] T=69C idle_ratio=0.53 sleep=0.73s
+      [thermal] T=71C idle_ratio=0.53 sleep=0.67s
+      [thermal] T=71C idle_ratio=0.35 sleep=0.49s
+  run 3/10  RMSE=4.7793
+      [thermal] T=71C idle_ratio=0.70 sleep=0.91s
+      [thermal] T=71C idle_ratio=0.88 sleep=1.26s
+      [thermal] T=70C idle_ratio=0.88 sleep=1.30s
+      [thermal] T=71C idle_ratio=0.70 sleep=0.88s
+      [thermal] T=71C idle_ratio=0.70 sleep=0.97s
+      [thermal] T=70C idle_ratio=1.05 sleep=1.38s
+      [thermal] T=68C idle_ratio=0.88 sleep=1.19s
+      [thermal] T=72C idle_ratio=1.05 sleep=1.37s
+      [thermal] T=72C idle_ratio=1.40 sleep=1.79s
+  run 4/10  RMSE=4.6931
+      [thermal] T=71C idle_ratio=0.53 sleep=0.66s
+      [thermal] T=69C idle_ratio=0.53 sleep=0.83s
+      [thermal] T=71C idle_ratio=0.70 sleep=0.91s
+      [thermal] T=69C idle_ratio=1.05 sleep=1.51s
+      [thermal] T=72C idle_ratio=1.23 sleep=1.49s
+      [thermal] T=71C idle_ratio=0.88 sleep=1.12s
+      [thermal] T=70C idle_ratio=0.35 sleep=0.42s
+      [thermal] T=70C idle_ratio=1.40 sleep=1.74s
+      [thermal] T=69C idle_ratio=1.23 sleep=1.46s
+      [thermal] T=71C idle_ratio=0.88 sleep=1.10s
+  run 5/10  RMSE=4.8035
+      [thermal] T=70C idle_ratio=0.70 sleep=0.92s
+      [thermal] T=68C idle_ratio=0.53 sleep=0.83s
+      [thermal] T=69C idle_ratio=1.05 sleep=1.58s
+      [thermal] T=71C idle_ratio=1.05 sleep=1.27s
+      [thermal] T=72C idle_ratio=0.35 sleep=0.42s
+      [thermal] T=69C idle_ratio=1.40 sleep=1.78s
+      [thermal] T=70C idle_ratio=0.70 sleep=0.96s
+      [thermal] T=70C idle_ratio=0.88 sleep=1.26s
+      [thermal] T=71C idle_ratio=1.05 sleep=1.28s
+  run 6/10  RMSE=4.6679
+      [thermal] T=71C idle_ratio=1.23 sleep=1.61s
+      [thermal] T=69C idle_ratio=0.18 sleep=0.31s
+      [thermal] T=70C idle_ratio=1.50 sleep=2.04s
+      [thermal] T=72C idle_ratio=1.05 sleep=1.43s
+      [thermal] T=71C idle_ratio=1.23 sleep=1.50s
+      [thermal] T=69C idle_ratio=0.70 sleep=0.98s
+      [thermal] T=71C idle_ratio=1.23 sleep=1.57s
+      [thermal] T=72C idle_ratio=0.17 sleep=0.22s
+      [thermal] T=71C idle_ratio=1.05 sleep=1.46s
+  run 7/10  RMSE=4.7764
+      [thermal] T=70C idle_ratio=1.40 sleep=1.98s
+      [thermal] T=71C idle_ratio=1.40 sleep=1.81s
+      [thermal] T=70C idle_ratio=1.40 sleep=1.81s
+      [thermal] T=71C idle_ratio=1.05 sleep=1.31s
+      [thermal] T=70C idle_ratio=1.40 sleep=1.84s
+      [thermal] T=68C idle_ratio=0.53 sleep=0.90s
+      [thermal] T=67C idle_ratio=0.70 sleep=1.25s
+      [thermal] T=72C idle_ratio=1.23 sleep=1.50s
+      [thermal] T=72C idle_ratio=1.05 sleep=1.31s
+  run 8/10  RMSE=4.7988
+      [thermal] T=71C idle_ratio=0.35 sleep=0.51s
+      [thermal] T=71C idle_ratio=1.40 sleep=1.80s
+      [thermal] T=70C idle_ratio=0.70 sleep=0.92s
+      [thermal] T=68C idle_ratio=0.35 sleep=0.55s
+      [thermal] T=71C idle_ratio=0.35 sleep=0.55s
+      [thermal] T=70C idle_ratio=0.88 sleep=1.17s
+      [thermal] T=71C idle_ratio=1.05 sleep=1.33s
+      [thermal] T=71C idle_ratio=0.88 sleep=1.09s
+      [thermal] T=72C idle_ratio=1.40 sleep=1.78s
+      [thermal] T=70C idle_ratio=1.40 sleep=1.75s
+  run 9/10  RMSE=4.7158
+      [thermal] T=69C idle_ratio=0.53 sleep=0.70s
+      [thermal] T=71C idle_ratio=1.05 sleep=1.29s
+      [thermal] T=69C idle_ratio=1.23 sleep=1.64s
+      [thermal] T=71C idle_ratio=1.40 sleep=1.63s
+      [thermal] T=70C idle_ratio=1.50 sleep=2.00s
+      [thermal] T=67C idle_ratio=0.80 sleep=1.13s
+      [thermal] T=72C idle_ratio=0.62 sleep=0.84s
+      [thermal] T=70C idle_ratio=1.50 sleep=1.84s
+      [thermal] T=71C idle_ratio=0.70 sleep=0.97s
+  run 10/10  RMSE=4.7262
+  [已落盘] exp03_ablation_full.json
+
+[dim_matched] dim_matched_lstm {'target': 'direct', 'include_prior': True, 'dummy_prior': True}
+      [thermal] T=68C idle_ratio=0.88 sleep=1.43s
+      [thermal] T=69C idle_ratio=1.05 sleep=1.32s
+      [thermal] T=71C idle_ratio=1.40 sleep=1.77s
+      [thermal] T=70C idle_ratio=1.40 sleep=2.00s
+温度限流已启用：目标 80.0°C
+==========================================================================
+实验 03 独立消融 | 重复 10 次
+==========================================================================
+[续跑] 已完成 ['full', 'no_residual', 'no_prior']
+
+[dim_matched] dim_matched_lstm {'target': 'direct', 'include_prior': True, 'dummy_prior': True}
+  run 1/10  RMSE=4.7450
+  run 2/10  RMSE=4.6949
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+  run 3/10  RMSE=4.7389
+      [thermal] T=81C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.46s
+  run 4/10  RMSE=4.7074
+      [thermal] T=82C idle_ratio=0.35 sleep=0.49s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.53s
+  run 5/10  RMSE=4.6931
+      [thermal] T=80C idle_ratio=0.70 sleep=0.89s
+      [thermal] T=81C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=81C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=81C idle_ratio=0.35 sleep=0.44s
+  run 6/10  RMSE=4.6865
+      [thermal] T=81C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.46s
+      [thermal] T=81C idle_ratio=0.35 sleep=0.44s
+  run 7/10  RMSE=4.7560
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+  run 8/10  RMSE=4.6956
+      [thermal] T=80C idle_ratio=0.70 sleep=0.87s
+      [thermal] T=79C idle_ratio=0.70 sleep=0.92s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.42s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+  run 9/10  RMSE=4.5975
+      [thermal] T=81C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.70 sleep=0.88s
+      [thermal] T=79C idle_ratio=0.70 sleep=0.86s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+  run 10/10  RMSE=4.7591
+  [已落盘] exp03_ablation_full.json
+
+[prior_bad] pg_rlstm {'target': 'residual', 'include_prior': True}
+      [thermal] T=81C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.46s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.42s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.42s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+  run 1/10  RMSE=5.2737
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+  run 2/10  RMSE=5.3623
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+  run 3/10  RMSE=5.4185
+      [thermal] T=81C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=81C idle_ratio=0.35 sleep=0.42s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.42s
+  run 4/10  RMSE=5.3161
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+  run 5/10  RMSE=5.3628
+      [thermal] T=80C idle_ratio=0.70 sleep=0.86s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+  run 6/10  RMSE=5.2469
+      [thermal] T=81C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+  run 7/10  RMSE=5.2648
+      [thermal] T=81C idle_ratio=0.35 sleep=0.46s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=79C idle_ratio=0.70 sleep=0.87s
+      [thermal] T=81C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+  run 8/10  RMSE=5.2647
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+  run 9/10  RMSE=5.4364
+      [thermal] T=81C idle_ratio=0.35 sleep=0.45s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.43s
+      [thermal] T=80C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.44s
+      [thermal] T=79C idle_ratio=0.35 sleep=0.43s
+  run 10/10  RMSE=5.3009
+  [已落盘] exp03_ablation_full.json
+
+==========================================================================
+配置                                        RMSE          相对完整模型
+--------------------------------------------------------------------------
+full                            4.1787 ±0.0596            0.0%
+no_residual                     4.1667 ±0.0672           -0.3%
+no_prior                        4.7502 ±0.0471           13.7%
+dim_matched                     4.7074 ±0.0477           12.7%
+prior_bad                       5.3247 ±0.0672           27.4%
+
+结果已保存：D:\soft\PG_RLSTM_All\current\results\exp03_ablation_full.json

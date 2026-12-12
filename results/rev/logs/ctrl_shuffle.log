@@ -1,0 +1,13 @@
+
+===== start 2026-12-08 00:38:51 =====
+  [ctrl_shuffle] run 1/8 (seed_idx=0) RMSE=5.7011 MAE=4.0895 (801s)
+
+===== start 2026-12-08 01:20:33 =====
+  [ctrl_shuffle] run 2/6 (seed_idx=1) RMSE=5.7286 MAE=4.1101 (311s)
+  [ctrl_shuffle] run 3/6 (seed_idx=2) RMSE=5.7097 MAE=4.1042 (307s)
+  [ctrl_shuffle] run 4/6 (seed_idx=3) RMSE=5.7503 MAE=4.0911 (308s)
+  [ctrl_shuffle] run 5/6 (seed_idx=4) RMSE=5.7245 MAE=4.0481 (299s)
+  [ctrl_shuffle] run 6/6 (seed_idx=5) RMSE=5.7771 MAE=4.1234 (298s)
+[done] ctrl_shuffle -> D:\soft\PG_RLSTM_All\current\results\rev\ctrl_shuffle.json
+[ctrl_shuffle] 总耗时 1647s
+===== exit 0 (1655s) =====

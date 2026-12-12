@@ -1,0 +1,141 @@
+D:\soft\PG_RLSTM_All\current\experiments\exp07_revision_statistics.py:30: RuntimeWarning: Mean of empty slice
+  m = float(x.mean())
+D:\soft\PG_RLSTM_All\current\.venv\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+{
+  "main": {
+    "lstm": {
+      "mean": 4.741349744796753,
+      "std": 0.06260570903943341,
+      "ci_low": 4.696564318482204,
+      "ci_high": 4.786135171111302,
+      "n": 10
+    },
+    "pg_rlstm": {
+      "mean": 4.137558221817017,
+      "std": 0.06719450850439314,
+      "ci_low": 4.089490166115095,
+      "ci_high": 4.185626277518939,
+      "n": 10
+    },
+    "dim_matched_lstm": {
+      "mean": 4.705022144317627,
+      "std": 0.05240627090254228,
+      "ci_low": 4.667532956511324,
+      "ci_high": 4.74251133212393,
+      "n": 10
+    },
+    "tcn": {
+      "mean": 4.968288087844849,
+      "std": 0.12602193647726692,
+      "ci_low": 4.8781374252820395,
+      "ci_high": 5.0584387504076584,
+      "n": 10
+    },
+    "pa_lstm": {
+      "mean": 4.585251665115356,
+      "std": 0.06384204655263355,
+      "ci_low": 4.539581816222629,
+      "ci_high": 4.630921514008083,
+      "n": 10
+    }
+  },
+  "main_raw_n": {
+    "lstm": 10,
+    "pg_rlstm": 10,
+    "no_residual": 0,
+    "dim_matched_lstm": 10,
+    "tcn": 10,
+    "pa_lstm": 10
+  },
+  "main_comparisons": [
+    {
+      "n": 10,
+      "wilcoxon_p": 0.001953125,
+      "paired_t_p": 1.9949796275530763e-08,
+      "mean_diff": 0.6037915229797364,
+      "model": "lstm",
+      "gain_pct": 12.734591529391992,
+      "gain_ci_low": 11.417137335331505,
+      "gain_ci_high": 13.859588268237715,
+      "power": {
+        "effect_size": 5.78355249806818,
+        "power": 1.0,
+        "n": 10
+      },
+      "holm_wilcoxon_p": 0.0078125
+    },
+    {
+      "n": 10,
+      "wilcoxon_p": 0.001953125,
+      "paired_t_p": 1.2088797261137643e-08,
+      "mean_diff": 0.5674639225006104,
+      "model": "dim_matched_lstm",
+      "gain_pct": 12.060813001400017,
+      "gain_ci_low": 10.93769518937134,
+      "gain_ci_high": 13.136587511184713,
+      "power": {
+        "effect_size": 6.122449961389219,
+        "power": 1.0,
+        "n": 10
+      },
+      "holm_wilcoxon_p": 0.0078125
+    },
+    {
+      "n": 10,
+      "wilcoxon_p": 0.001953125,
+      "paired_t_p": 1.1855317538112782e-09,
+      "mean_diff": 0.830729866027832,
+      "model": "tcn",
+      "gain_pct": 16.72064605231432,
+      "gain_ci_low": 15.589140986903226,
+      "gain_ci_high": 17.614690226432245,
+      "power": {
+        "effect_size": 7.95933809044184,
+        "power": 1.0,
+        "n": 10
+      },
+      "holm_wilcoxon_p": 0.0078125
+    },
+    {
+      "n": 10,
+      "wilcoxon_p": 0.001953125,
+      "paired_t_p": 1.4025936382514292e-08,
+      "mean_diff": 0.4476934432983398,
+      "model": "pa_lstm",
+      "gain_pct": 9.763770366289728,
+      "gain_ci_low": 8.868094089579635,
+      "gain_ci_high": 10.674580449219608,
+      "power": {
+        "effect_size": 6.019968754513135,
+        "power": 1.0,
+        "n": 10
+      },
+      "holm_wilcoxon_p": 0.0078125
+    }
+  ],
+  "controls": {},
+  "structural": {},
+  "sensitivity": {
+    "wide_parameters": {
+      "lstm": {
+        "mean": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "n": 0
+      },
+      "conditions": {}
+    },
+    "triangle_excitation": {
+      "lstm": {
+        "mean": NaN,
+        "std": 0.0,
+        "ci_low": NaN,
+        "ci_high": NaN,
+        "n": 0
+      },
+      "conditions": {}
+    }
+  }
+}

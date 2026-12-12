@@ -1,0 +1,67 @@
+D:\soft\PG_RLSTM_All\current\.venv\Lib\site-packages\scipy\stats\_wilcoxon.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+样本划分：训练 [0, 2, 3, 4, 5, 6, 7, 9, 10, 11, 15] / 测试 [1, 8, 12, 13, 14]
+
+[lstm_ref]
+  run 1/10  RMSE=0.0241  MAE=0.0100
+  run 2/10  RMSE=0.0225  MAE=0.0109
+  run 3/10  RMSE=0.0189  MAE=0.0084
+  run 4/10  RMSE=0.0249  MAE=0.0131
+  run 5/10  RMSE=0.0242  MAE=0.0110
+  run 6/10  RMSE=0.0223  MAE=0.0106
+  run 7/10  RMSE=0.0134  MAE=0.0067
+  run 8/10  RMSE=0.0170  MAE=0.0086
+  run 9/10  RMSE=0.0244  MAE=0.0131
+  run 10/10  RMSE=0.0207  MAE=0.0092
+
+[dim_matched_ref]
+  run 1/10  RMSE=0.0161  MAE=0.0082
+  run 2/10  RMSE=0.0169  MAE=0.0075
+  run 3/10  RMSE=0.0135  MAE=0.0071
+  run 4/10  RMSE=0.0204  MAE=0.0111
+  run 5/10  RMSE=0.0243  MAE=0.0136
+  run 6/10  RMSE=0.0205  MAE=0.0096
+  run 7/10  RMSE=0.0193  MAE=0.0087
+  run 8/10  RMSE=0.0186  MAE=0.0079
+  run 9/10  RMSE=0.0211  MAE=0.0114
+  run 10/10  RMSE=0.0220  MAE=0.0103
+
+[ctrl_lowpass]
+  run 1/10  RMSE=0.0211  MAE=0.0156
+  run 2/10  RMSE=0.0165  MAE=0.0089
+  run 3/10  RMSE=0.0113  MAE=0.0073
+  run 4/10  RMSE=0.0183  MAE=0.0099
+  run 5/10  RMSE=0.0180  MAE=0.0111
+  run 6/10  RMSE=0.0160  MAE=0.0086
+  run 7/10  RMSE=0.0111  MAE=0.0076
+  run 8/10  RMSE=0.0189  MAE=0.0086
+  run 9/10  RMSE=0.0236  MAE=0.0154
+  run 10/10  RMSE=0.0135  MAE=0.0091
+
+[ctrl_shuffle]
+  run 1/10  RMSE=0.0081  MAE=0.0061
+  run 2/10  RMSE=0.0059  MAE=0.0044
+  run 3/10  RMSE=0.0081  MAE=0.0056
+  run 4/10  RMSE=0.0100  MAE=0.0081
+  run 5/10  RMSE=0.0068  MAE=0.0051
+  run 6/10  RMSE=0.0072  MAE=0.0053
+  run 7/10  RMSE=0.0114  MAE=0.0092
+  run 8/10  RMSE=0.0070  MAE=0.0048
+  run 9/10  RMSE=0.0075  MAE=0.0062
+  run 10/10  RMSE=0.0131  MAE=0.0097
+
+==========================================================================
+方法                                    RMSE                 MAE
+--------------------------------------------------------------------------
+lstm_ref                    0.0212 ±0.0038      0.0101
+dim_matched_ref             0.0193 ±0.0031      0.0095
+ctrl_lowpass                0.0168 ±0.0040      0.0102
+ctrl_shuffle                0.0085 ±0.0023      0.0065
+dim_matched_ref      相对 LSTM：+9.2%
+ctrl_lowpass         相对 LSTM：+20.7%
+ctrl_shuffle         相对 LSTM：+59.9%
+Wilcoxon dim_matched_ref: vs LSTM p=0.2324  vs dim-matched p=1.0000
+Wilcoxon ctrl_lowpass: vs LSTM p=0.0059  vs dim-matched p=0.1602
+Wilcoxon ctrl_shuffle: vs LSTM p=0.0020  vs dim-matched p=0.0020
+
+结果已保存：D:\soft\PG_RLSTM_All\current\results\exp09_real_controls_full.json

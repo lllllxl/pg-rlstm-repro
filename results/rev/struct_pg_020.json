@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "job": "struct_pg_020",
+    "model": "pg_rlstm",
+    "kw": {
+      "target": "residual",
+      "include_prior": true
+    },
+    "delta": 0.2,
+    "epochs": 40,
+    "seeds": "s6000",
+    "start": 0,
+    "n": 4,
+    "channel": null,
+    "kind": "struct",
+    "n_groups": 300,
+    "sim_overrides": {}
+  },
+  "runs": [
+    {
+      "rmse": 2.5939269065856934,
+      "mae": 1.6294834613800049,
+      "r2": 0.9909088855854962,
+      "train_seconds": 63.324546337127686,
+      "n_params": 140417,
+      "per_group_rmse_std": 1.5680654460502434
+    },
+    {
+      "rmse": 2.4298043251037598,
+      "mae": 1.5485162734985352,
+      "r2": 0.9920229145426304,
+      "train_seconds": 59.44295144081116,
+      "n_params": 140417,
+      "per_group_rmse_std": 1.4431251601079513
+    },
+    {
+      "rmse": 2.392402172088623,
+      "mae": 1.526114821434021,
+      "r2": 0.9922666090546536,
+      "train_seconds": 59.446368932724,
+      "n_params": 140417,
+      "per_group_rmse_std": 1.4285423065669154
+    },
+    {
+      "rmse": 2.3762056827545166,
+      "mae": 1.5046130418777466,
+      "r2": 0.9923709641474426,
+      "train_seconds": 59.58109641075134,
+      "n_params": 140417,
+      "per_group_rmse_std": 1.4496437483680447
+    }
+  ]
+}

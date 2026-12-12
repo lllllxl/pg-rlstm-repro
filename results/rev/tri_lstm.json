@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "job": "tri_lstm",
+    "model": "lstm",
+    "kw": {
+      "target": "direct",
+      "include_prior": false
+    },
+    "delta": 0.05,
+    "epochs": 40,
+    "seeds": "s7000",
+    "start": 0,
+    "n": 4,
+    "channel": null,
+    "kind": "sim",
+    "n_groups": 300,
+    "sim_overrides": {
+      "waveform": "triangle"
+    }
+  },
+  "runs": [
+    {
+      "rmse": 4.029758930206299,
+      "mae": 2.991060256958008,
+      "r2": 0.9671488026657393,
+      "train_seconds": 63.16266894340515,
+      "n_params": 140161,
+      "per_group_rmse_std": 1.6408163918062775
+    },
+    {
+      "rmse": 3.9600718021392822,
+      "mae": 2.8804032802581787,
+      "r2": 0.968275175462604,
+      "train_seconds": 59.280529499053955,
+      "n_params": 140161,
+      "per_group_rmse_std": 1.766249217578702
+    },
+    {
+      "rmse": 3.9062771797180176,
+      "mae": 2.881049394607544,
+      "r2": 0.969131236111982,
+      "train_seconds": 59.28411841392517,
+      "n_params": 140161,
+      "per_group_rmse_std": 1.6402378467392857
+    },
+    {
+      "rmse": 3.889521598815918,
+      "mae": 2.8640716075897217,
+      "r2": 0.9693954864889359,
+      "train_seconds": 59.210697412490845,
+      "n_params": 140161,
+      "per_group_rmse_std": 1.5857040148340316
+    }
+  ]
+}

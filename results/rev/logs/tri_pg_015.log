@@ -1,0 +1,9 @@
+
+===== start 2026-12-08 03:34:34 =====
+  [tri_pg_015] run 1/4 (seed_idx=0) RMSE=3.6013 MAE=2.5046 (64s)
+  [tri_pg_015] run 2/4 (seed_idx=1) RMSE=3.6668 MAE=2.5801 (60s)
+  [tri_pg_015] run 3/4 (seed_idx=2) RMSE=3.5209 MAE=2.4511 (60s)
+  [tri_pg_015] run 4/4 (seed_idx=3) RMSE=3.5318 MAE=2.5130 (59s)
+[done] tri_pg_015 -> D:\soft\PG_RLSTM_All\current\results\rev\tri_pg_015.json
+[tri_pg_015] 总耗时 254s
+===== exit 0 (265s) =====

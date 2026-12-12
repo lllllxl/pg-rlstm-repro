@@ -1,0 +1,95 @@
+==========================================================================
+真实 FSR 数据集 | 16 个条件 × 16 样本
+==========================================================================
+  FlexiForce_amplifier_1.25V         T=35  力 0.0~2.0  电压 +0.039~+0.854
+  FlexiForce_amplifier_2.5V          T=35  力 0.0~2.0  电压 +0.087~+1.825
+  FlexiForce_amplifier_5.0V          T=35  力 0.0~2.0  电压 +0.198~+4.171
+  FlexiForce_amplifier_7.5V          T=35  力 0.0~2.0  电压 +0.347~+6.983
+  FlexiForce_divider_1.25V           T=35  力 0.0~2.0  电压 -0.839~-0.102
+  FlexiForce_divider_2.5V            T=35  力 0.0~2.0  电压 -1.688~-0.224
+  FlexiForce_divider_5.0V            T=35  力 0.0~2.0  电压 -3.426~-0.523
+  FlexiForce_divider_7.5V            T=35  力 0.0~2.0  电压 -5.207~-0.911
+  Interlink_amplifier_1.25V          T=35  力 0.0~2.0  电压 -0.015~+1.444
+  Interlink_amplifier_2.5V           T=35  力 0.0~2.0  电压 +0.005~+2.923
+  Interlink_amplifier_5.0V           T=35  力 0.0~2.0  电压 +0.094~+6.107
+  Interlink_amplifier_7.5V           T=35  力 0.0~2.0  电压 +0.245~+8.825
+  Interlink_divider_1.25V            T=35  力 0.0~2.0  电压 -0.967~-0.064
+  Interlink_divider_2.5V             T=35  力 0.0~2.0  电压 -1.918~-0.149
+  Interlink_divider_5.0V             T=35  力 0.0~2.0  电压 -3.829~-0.447
+  Interlink_divider_7.5V             T=35  力 0.0~2.0  电压 -5.747~-0.879
+
+样本划分：训练 11 个 [0, 2, 3, 4, 5, 6, 7, 9, 10, 11, 15] / 测试 5 个 [1, 8, 12, 13, 14]
+序列级：训练 176 条 / 测试 80 条
+
+[先验辨识结果（仅用训练样本拟合）]
+  FlexiForce_amplifier_1.25V         先验 RMSE=0.1937  α=0.010 β=0.002 γ=0.204 A=1.027
+  FlexiForce_amplifier_2.5V          先验 RMSE=0.1925  α=0.010 β=0.002 γ=0.191 A=1.014
+  FlexiForce_amplifier_5.0V          先验 RMSE=0.1908  α=0.010 β=0.002 γ=0.167 A=0.989
+  FlexiForce_amplifier_7.5V          先验 RMSE=0.1893  α=0.010 β=0.002 γ=0.144 A=0.966
+  FlexiForce_divider_1.25V           先验 RMSE=0.1873  α=0.010 β=0.006 γ=-0.642 A=0.422
+  FlexiForce_divider_2.5V            先验 RMSE=0.1925  α=0.010 β=0.006 γ=-0.664 A=0.412
+  FlexiForce_divider_5.0V            先验 RMSE=0.2030  α=0.010 β=0.006 γ=-0.685 A=0.404
+  FlexiForce_divider_7.5V            先验 RMSE=0.2095  α=0.010 β=0.006 γ=-0.731 A=0.381
+  Interlink_amplifier_1.25V          先验 RMSE=0.3198  α=0.010 β=0.005 γ=0.098 A=0.914
+  Interlink_amplifier_2.5V           先验 RMSE=0.3200  α=0.010 β=0.005 γ=0.097 A=0.913
+  Interlink_amplifier_5.0V           先验 RMSE=0.3220  α=0.010 β=0.005 γ=0.139 A=0.951
+  Interlink_amplifier_7.5V           先验 RMSE=0.3260  α=0.010 β=0.005 γ=0.153 A=0.959
+  Interlink_divider_1.25V            先验 RMSE=0.3647  α=0.010 β=0.001 γ=0.761 A=1.524
+  Interlink_divider_2.5V             先验 RMSE=0.3613  α=0.010 β=0.001 γ=0.811 A=1.581
+  Interlink_divider_5.0V             先验 RMSE=0.3585  α=0.014 β=0.001 γ=0.858 A=1.641
+  Interlink_divider_7.5V             先验 RMSE=0.3572  α=0.024 β=0.001 γ=0.912 A=1.714
+
+[先验直接估计] RMSE=0.2678  MAE=0.1800
+[静态线性映射] RMSE=0.3056  MAE=0.2445  (斜率 +0.7206, 截距 +0.7570)
+
+[lstm]
+  run 1/10  RMSE=0.0241  MAE=0.0100
+  run 2/10  RMSE=0.0225  MAE=0.0109
+  run 3/10  RMSE=0.0189  MAE=0.0084
+  run 4/10  RMSE=0.0249  MAE=0.0131
+  run 5/10  RMSE=0.0242  MAE=0.0110
+  run 6/10  RMSE=0.0223  MAE=0.0106
+  run 7/10  RMSE=0.0134  MAE=0.0067
+  run 8/10  RMSE=0.0170  MAE=0.0086
+  run 9/10  RMSE=0.0244  MAE=0.0131
+  run 10/10  RMSE=0.0207  MAE=0.0092
+
+[dim_matched_lstm]
+  run 1/10  RMSE=0.0161  MAE=0.0082
+  run 2/10  RMSE=0.0169  MAE=0.0075
+  run 3/10  RMSE=0.0135  MAE=0.0071
+  run 4/10  RMSE=0.0204  MAE=0.0111
+  run 5/10  RMSE=0.0243  MAE=0.0136
+  run 6/10  RMSE=0.0205  MAE=0.0096
+  run 7/10  RMSE=0.0193  MAE=0.0087
+  run 8/10  RMSE=0.0186  MAE=0.0079
+  run 9/10  RMSE=0.0211  MAE=0.0114
+  run 10/10  RMSE=0.0220  MAE=0.0103
+
+[pg_rlstm]
+  run 1/10  RMSE=0.0151  MAE=0.0102
+  run 2/10  RMSE=0.0113  MAE=0.0081
+  run 3/10  RMSE=0.0093  MAE=0.0066
+  run 4/10  RMSE=0.0175  MAE=0.0129
+  run 5/10  RMSE=0.0108  MAE=0.0070
+  run 6/10  RMSE=0.0085  MAE=0.0065
+  run 7/10  RMSE=0.0149  MAE=0.0107
+  run 8/10  RMSE=0.0103  MAE=0.0066
+  run 9/10  RMSE=0.0133  MAE=0.0098
+  run 10/10  RMSE=0.0121  MAE=0.0095
+
+==========================================================================
+方法                              RMSE                 MAE
+--------------------------------------------------------------------------
+prior_only            0.2678 ±0.0000      0.1800
+static_linear         0.3056 ±0.0000      0.2445
+lstm                  0.0212 ±0.0038      0.0101
+dim_matched_lstm      0.0193 ±0.0031      0.0095
+pg_rlstm              0.0123 ±0.0029      0.0088
+
+PG-RLSTM 相对 LSTM 提升：+42.1%
+PG-RLSTM 相对纯先验提升：+95.4%
+配对 Wilcoxon (PG-RLSTM vs LSTM) p = 3.906e-03
+
+结果已保存：D:\soft\PG_RLSTM_All\current\results\exp05_real_data_full.json
+原始重复序列已保存：D:\soft\PG_RLSTM_All\current\results\exp05_real_data_full_raw.json
